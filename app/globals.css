@@ -594,10 +594,10 @@ section {
 }
 
 .pub-card--more:hover {
-  background: var(--green-deep);
-  color: var(--white);
+  background: rgba(45, 90, 61, 0.12);
+  color: var(--green-deep);
   border-style: solid;
-  border-color: var(--green-deep);
+  border-color: rgba(45, 90, 61, 0.2);
 }
 
 .pub-card .pub-year {
@@ -766,10 +766,10 @@ section {
 }
 
 .grant-card--more:hover {
-  background: var(--green-deep);
-  color: var(--white);
+  background: rgba(45, 90, 61, 0.12);
+  color: var(--green-deep);
   border-style: solid;
-  border-color: var(--green-deep);
+  border-color: rgba(45, 90, 61, 0.2);
 }
 
 .grant-card .grant-role {
@@ -1323,6 +1323,13 @@ section {
 .contact .section-container {
   text-align: center;
 }
+
+.contact .section-label,
+.contact .section-title {
+  text-align: center;
+  justify-content: center;
+}
+
 .contact .section-desc {
   margin-inline: auto;
 }

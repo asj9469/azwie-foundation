@@ -174,7 +174,7 @@ export default function Home() {
           <div className="section-label">Research &amp; Publications</div>
           <div className="section-title">Peer-Reviewed Research</div>
           <p className="section-desc">
-            A body of peer-reviewed scholarship spanning health informatics, public health, nursing science, and healthcare design.
+            Peer-reviewed publications spanning health informatics, public health, nursing science, and healthcare design.
           </p>
         </div>
 
