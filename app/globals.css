@@ -35,7 +35,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   font-size: 16px;
 }
 
@@ -1242,6 +1241,12 @@ section {
   text-align: center;
 }
 
+.contact .section-container {
+  text-align: center;
+}
+.contact .section-desc {
+  margin-inline: auto;
+}
 .contact-inner {
   max-width: 600px;
   margin: 0 auto;
@@ -1542,8 +1547,167 @@ section {
   .hero h1 {
     font-size: 2.4rem;
   }
-  
+
   .hero-tagline {
     font-size: 1.1rem;
+  }
+}
+
+/* ===== FOUNDER TEASER (Main Page) ===== */
+.founder-teaser {
+  background: var(--white);
+}
+
+.founder-teaser-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 3rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  align-items: center;
+}
+
+.founder-teaser-photo {
+  width: 100%;
+  aspect-ratio: 3/4;
+  background: linear-gradient(135deg, var(--green-mist), var(--green-pale));
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--green-mid);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-style: italic;
+}
+
+.founder-teaser-text p {
+  color: var(--text-secondary);
+  margin-bottom: 1.2rem;
+  line-height: 1.85;
+}
+
+.founder-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 2rem;
+  background: var(--green-deep);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: var(--radius-xl);
+  transition: var(--transition-smooth);
+  margin-top: 0.5rem;
+}
+
+.founder-cta-btn:hover {
+  background: var(--green-mid);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-medium);
+}
+
+/* ===== FOUNDER HERO (Founder Page) ===== */
+.founder-hero {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, var(--cream) 0%, var(--green-mist) 50%, var(--cream-dark) 100%);
+  padding: 8rem 3rem 4rem;
+}
+
+.founder-hero-content {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 3rem;
+  max-width: 900px;
+  align-items: center;
+}
+
+.founder-hero-photo {
+  width: 100%;
+  aspect-ratio: 1;
+  background: linear-gradient(135deg, var(--green-pale), var(--cream-dark));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--green-mid);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  border: 4px solid rgba(74, 124, 46, 0.15);
+}
+
+.founder-hero-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.4rem, 5vw, 3.5rem);
+  font-weight: 500;
+  color: var(--green-deep);
+  line-height: 1.1;
+  margin-bottom: 0.3rem;
+}
+
+.founder-hero-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1.2rem;
+}
+
+.founder-hero-intro {
+  color: var(--text-secondary);
+  line-height: 1.8;
+  font-size: 1.05rem;
+}
+
+/* ===== BACK LINK (Founder Nav) ===== */
+.back-link {
+  color: var(--green-mid) !important;
+  font-weight: 600 !important;
+}
+
+.back-link:hover {
+  color: var(--green-deep) !important;
+}
+
+/* ===== FOUNDER NAV LINK (Main Nav) ===== */
+.founder-nav-link {
+  color: var(--gold) !important;
+  font-weight: 600 !important;
+}
+
+.founder-nav-link:hover {
+  color: var(--gold-light) !important;
+}
+
+/* ===== FOUNDER RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .founder-teaser-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .founder-teaser-photo {
+    max-width: 220px;
+    margin: 0 auto;
+  }
+
+  .founder-hero-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .founder-hero-photo {
+    max-width: 180px;
+    margin: 0 auto;
   }
 }
