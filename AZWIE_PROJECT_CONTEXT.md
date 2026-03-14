@@ -71,6 +71,24 @@ Build a portfolio/website for the Azwie Foundation using **Next.js** (deployed t
 - Use **placeholder images** for now; the layout should support **carousels / auto-rotating galleries** since there will be many photos per category
 - Photos will fall under: Academic activities, Community engagement (Cultural diversity, Youth development, Minority advocacy, Volunteering), and Media exposés
 
+## Page Order & Narrative Flow
+
+**Final Section Sequence (as of March 2026):**
+1. **Hero** — Introduction with call-to-action
+2. **About the Foundation** — Mission and focus areas
+3. **Credentials** — Foundation, education, and global experience
+4. **Community Engagement** — Impact and community programs
+5. **Research & Publications** — Peer-reviewed work and grants
+6. **Media** — Media coverage and public appearances
+7. **Founder Teaser** — Personal story and profile link ← *Moved to end for stronger engagement funnel*
+8. **Contact** — Email and location information
+
+**Rationale for Founder Placement at End:**
+- **Better Narrative Arc**: Content flows from impact (Community) → credibility (Research) → validation (Media) → person (Founder) → action (Contact)
+- **Stronger Engagement Funnel**: "I'm impressed by this work → who is this person? → I want to connect"
+- **Humanization Effect**: Founder section (personal story) creates warmer handoff to Contact form than ending on contact info alone
+- **Natural CTA Flow**: "Meet Dr. An → View Full Profile → Contact Us" creates logical progression from introduction to deeper engagement
+
 ## Technical Notes
 - Framework: Next.js (App Router)
 - Styling: Tailwind CSS with custom color tokens

@@ -143,26 +143,27 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FOUNDER TEASER */}
-      <section className="founder-teaser" id="founder-teaser">
-        <div className="section-container">
-          <div className="section-label reveal">Our Founder</div>
-          <div className="section-title reveal">Dr. Ji-Young An</div>
+      {/* COMMUNITY */}
+      <section className="community" id="community">
+        <div className="section-container reveal">
+          <div className="section-label">Community Engagement</div>
+          <div className="section-title">Making a Difference</div>
+          <p className="section-desc">
+            From cultural exchange programs to youth wellness initiatives, the Azwie Foundation brings research into action across four pillars of community engagement.
+          </p>
         </div>
-        <div className="founder-teaser-grid reveal">
-          <div className="founder-teaser-photo">
-            <span>Photo</span>
-          </div>
-          <div className="founder-teaser-text">
-            <p>
-              Dr. Ji-Young An is a distinguished researcher and educator whose career spans five major universities, global health organizations including the WHO, and over 50 peer-reviewed publications. Her interdisciplinary work bridges health informatics, public health, nursing science, and healthcare design.
-            </p>
-            <p>
-              With academic appointments at NYU, Stanford, Rutgers, Seoul National University, and the University of Hawai&apos;i, Dr. An brings a uniquely global perspective to health research and community service.
-            </p>
-            <Link href="/founder" className="founder-cta-btn">
-              View Full Profile &rarr;
-            </Link>
+        <div className="community-content">
+          <div className="community-categories">
+            {communityData.map((cat) => (
+              <div key={cat.key} className="community-card reveal">
+                <div className="community-card-header">
+                  <div className="community-card-icon">{cat.icon}</div>
+                  <h3>{cat.title}</h3>
+                  <p>{cat.description}</p>
+                </div>
+                <Carousel slides={cat.slides} interval={4500 + Math.random() * 1500} />
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -213,31 +214,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* COMMUNITY */}
-      <section className="community" id="community">
-        <div className="section-container reveal">
-          <div className="section-label">Community Engagement</div>
-          <div className="section-title">Making a Difference</div>
-          <p className="section-desc">
-            From cultural exchange programs to youth wellness initiatives, the Azwie Foundation brings research into action across four pillars of community engagement.
-          </p>
-        </div>
-        <div className="community-content">
-          <div className="community-categories">
-            {communityData.map((cat) => (
-              <div key={cat.key} className="community-card reveal">
-                <div className="community-card-header">
-                  <div className="community-card-icon">{cat.icon}</div>
-                  <h3>{cat.title}</h3>
-                  <p>{cat.description}</p>
-                </div>
-                <Carousel slides={cat.slides} interval={4500 + Math.random() * 1500} />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* MEDIA */}
       <section className="media" id="media">
         <div className="section-container reveal">
@@ -260,6 +236,30 @@ export default function Home() {
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* FOUNDER TEASER */}
+      <section className="founder-teaser" id="founder-teaser">
+        <div className="section-container">
+          <div className="section-label reveal">Our Founder</div>
+          <div className="section-title reveal">Dr. Ji-Young An</div>
+        </div>
+        <div className="founder-teaser-grid reveal">
+          <div className="founder-teaser-photo">
+            <span>Photo</span>
+          </div>
+          <div className="founder-teaser-text">
+            <p>
+              Dr. Ji-Young An is a distinguished researcher and educator whose career spans five major universities, global health organizations including the WHO, and over 50 peer-reviewed publications. Her interdisciplinary work bridges health informatics, public health, nursing science, and healthcare design.
+            </p>
+            <p>
+              With academic appointments at NYU, Stanford, Rutgers, Seoul National University, and the University of Hawai&apos;i, Dr. An brings a uniquely global perspective to health research and community service.
+            </p>
+            <Link href="/founder" className="founder-cta-btn">
+              View Full Profile &rarr;
+            </Link>
+          </div>
         </div>
       </section>
 
