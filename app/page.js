@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import Lenis from 'lenis'
 import Link from 'next/link'
 import Navbar from './components/Navbar'
@@ -8,7 +8,6 @@ import Footer from './components/Footer'
 import Carousel from './components/Carousel'
 import {
   featuredPubs,
-  morePubs,
   featuredGrants,
   focusAreas,
   communityData,
@@ -16,7 +15,6 @@ import {
 } from './data/academic'
 
 export default function Home() {
-  const [showAllPubs, setShowAllPubs] = useState(false)
   const lenisRef = useRef(null)
 
   useEffect(() => {
@@ -49,7 +47,7 @@ export default function Home() {
     )
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el))
     return () => observer.disconnect()
-  }, [showAllPubs])
+  }, [])
 
   return (
     <>
@@ -193,36 +191,10 @@ export default function Home() {
                 )}
               </div>
             ))}
+            <Link href="/founder#publications" className="pub-card pub-card--more reveal">
+              <span>View all publications &rarr;</span>
+            </Link>
           </div>
-
-          <div style={{ marginTop: '3rem' }}>
-            <h3 className="subsection-title reveal">Additional Publications</h3>
-            <ul className="pub-list">
-              {morePubs.slice(0, 3).map((pub, i) => (
-                <li key={`${pub.year}-${pub.title.substring(0,20)}`} className="pub-list-item reveal">
-                  <span className="pub-item-year">{pub.year}</span>
-                  <span className="pub-item-authors">{pub.authors}</span>
-                  <span className="pub-item-title">{pub.title}</span>
-                  <span className="pub-item-journal">{pub.journal}</span>
-                </li>
-              ))}
-              {showAllPubs && morePubs.slice(3).map((pub, i) => (
-                <li key={`${pub.year}-${pub.title.substring(0,20)}-${i}`} className="pub-list-item reveal">
-                  <span className="pub-item-year">{pub.year}</span>
-                  <span className="pub-item-authors">{pub.authors}</span>
-                  <span className="pub-item-title">{pub.title}</span>
-                  <span className="pub-item-journal">{pub.journal}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <button
-            className="show-more-btn reveal"
-            onClick={() => setShowAllPubs(!showAllPubs)}
-          >
-            {showAllPubs ? 'Show Less' : `Show ${morePubs.length - 3} More`}
-          </button>
 
           <h3 className="subsection-title reveal" style={{ marginTop: '3rem' }}>Featured Research Grants</h3>
           <div className="grants-grid">
@@ -234,6 +206,9 @@ export default function Home() {
                 <div className="grant-period">{g.period}</div>
               </div>
             ))}
+            <Link href="/founder#grants" className="grant-card grant-card--more reveal">
+              <span>View all grants &rarr;</span>
+            </Link>
           </div>
         </div>
       </section>

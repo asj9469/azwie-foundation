@@ -13,8 +13,9 @@ const mainNavItems = [
 ]
 
 const founderNavItems = [
-  { label: 'Appointments', href: '#appointments' },
   { label: 'Education', href: '#education' },
+  { label: 'Appointments', href: '#appointments' },
+  { label: 'Publications', href: '#publications' },
   { label: 'Grants', href: '#grants' },
   { label: 'Awards', href: '#awards' },
   { label: 'Service', href: '#service' },
@@ -29,6 +30,17 @@ export default function Navbar({ variant = 'main' }) {
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
+
+  useEffect(() => {
+    if (mobileOpen) {
+      document.body.style.overflow = 'hidden'
+    } else {
+      document.body.style.overflow = 'unset'
+    }
+    return () => {
+      document.body.style.overflow = 'unset'
+    }
+  }, [mobileOpen])
 
   const scrollTo = (id) => {
     setMobileOpen(false)

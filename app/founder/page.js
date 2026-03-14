@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import Lenis from 'lenis'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
@@ -8,6 +8,8 @@ import {
   academicAppointments,
   globalExperience,
   educationData,
+  featuredPubs,
+  morePubs,
   featuredGrants,
   moreGrants,
   awards,
@@ -17,7 +19,40 @@ import {
   professionalService,
 } from '../data/academic'
 
+const MOBILE_LIMIT = 3
+const DESKTOP_LIMIT = 6
+
 export default function FounderPage() {
+  const [isMobile, setIsMobile] = useState(false)
+  const [pubsVisible, setPubsVisible] = useState(DESKTOP_LIMIT)
+  const [grantsVisible, setGrantsVisible] = useState(DESKTOP_LIMIT)
+  const [awardsVisible, setAwardsVisible] = useState(DESKTOP_LIMIT)
+  const [fellowshipsVisible, setFellowshipsVisible] = useState(DESKTOP_LIMIT)
+
+  useEffect(() => {
+    const mql = window.matchMedia('(max-width: 768px)')
+    const isMobileInitial = mql.matches
+    setIsMobile(isMobileInitial)
+
+    // Reset visible counts based on initial viewport
+    const initialLimit = isMobileInitial ? MOBILE_LIMIT : DESKTOP_LIMIT
+    setPubsVisible(initialLimit)
+    setGrantsVisible(initialLimit)
+    setAwardsVisible(initialLimit)
+    setFellowshipsVisible(initialLimit)
+
+    const handler = (e) => {
+      setIsMobile(e.matches)
+      const newLimit = e.matches ? MOBILE_LIMIT : DESKTOP_LIMIT
+      setPubsVisible(newLimit)
+      setGrantsVisible(newLimit)
+      setAwardsVisible(newLimit)
+      setFellowshipsVisible(newLimit)
+    }
+    mql.addEventListener('change', handler)
+    return () => mql.removeEventListener('change', handler)
+  }, [])
+
   useEffect(() => {
     const lenis = new Lenis()
     window.lenis = lenis
@@ -45,11 +80,38 @@ export default function FounderPage() {
       },
       { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
     )
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
-  }, [])
 
-  const allGrants = [...featuredGrants, ...moreGrants]
+    // Only observe elements that don't already have the 'visible' class
+    document.querySelectorAll('.reveal:not(.visible)').forEach((el) => {
+      observer.observe(el)
+    })
+
+    return () => observer.disconnect()
+  }, [pubsVisible, grantsVisible, awardsVisible, fellowshipsVisible])
+
+  const allPubs = [...featuredPubs, ...morePubs]
+  const allGrants = [...featuredGrants, ...moreGrants].sort((a, b) => {
+    const partsA = a.period.split('–').map(p => p.trim())
+    const partsB = b.period.split('–').map(p => p.trim())
+    const yearA = parseInt(partsA[partsA.length - 1])
+    const yearB = parseInt(partsB[partsB.length - 1])
+    return yearB - yearA
+  })
+
+  const shownPubs = allPubs.slice(0, pubsVisible)
+  const shownGrants = allGrants.slice(0, grantsVisible)
+  const shownAwards = awards.slice(0, awardsVisible)
+  const shownFellowships = fellowships.slice(0, fellowshipsVisible)
+
+  function handleViewMore(total, current, setter) {
+    const limit = isMobile ? MOBILE_LIMIT : DESKTOP_LIMIT
+    setter((prev) => Math.min(prev + limit, total))
+  }
+
+  function remaining(total, current) {
+    const left = total - current
+    return total > 10 ? Math.min(MOBILE_LIMIT, left) : left
+  }
 
   return (
     <>
@@ -69,6 +131,24 @@ export default function FounderPage() {
               A distinguished researcher and educator with decades of experience across five major universities and global health organizations including the WHO. Dr. An&apos;s work spans health informatics, public health, nursing science, and healthcare design.
             </p>
           </div>
+        </div>
+      </section>
+
+      {/* EDUCATION */}
+      <section className="education" id="education">
+        <div className="section-container reveal">
+          <div className="section-label">Education</div>
+          <div className="section-title">Academic Background</div>
+        </div>
+        <div className="edu-timeline reveal">
+          {educationData.map((edu, i) => (
+            <div key={i} className={`edu-item${edu.current ? ' edu-item--current' : ''}`}>
+              <div className="edu-degree">{edu.degree}</div>
+              <div className="edu-school">{edu.school}</div>
+              <div className="edu-year">{edu.year}</div>
+              {edu.note && <div className="edu-note">{edu.note}</div>}
+            </div>
+          ))}
         </div>
       </section>
 
@@ -104,33 +184,41 @@ export default function FounderPage() {
         </div>
       </section>
 
-      {/* EDUCATION */}
-      <section className="education" id="education">
+      {/* PUBLICATIONS */}
+      <section className="academic" id="publications">
         <div className="section-container reveal">
-          <div className="section-label">Education</div>
-          <div className="section-title">Academic Background</div>
+          <div className="section-label">Research &amp; Publications</div>
+          <div className="section-title">Publications <span className="section-count">{allPubs.length}</span></div>
         </div>
-        <div className="edu-timeline reveal">
-          {educationData.map((edu, i) => (
-            <div key={i} className={`edu-item${edu.current ? ' edu-item--current' : ''}`}>
-              <div className="edu-degree">{edu.degree}</div>
-              <div className="edu-school">{edu.school}</div>
-              <div className="edu-year">{edu.year}</div>
-              {edu.note && <div className="edu-note">{edu.note}</div>}
-            </div>
-          ))}
+        <div className="academic-content">
+          <ul className="pub-list">
+            {shownPubs.map((pub, i) => (
+              <li key={`${pub.year}-${pub.title.substring(0,20)}-${i}`} className={`pub-list-item reveal${pub.azwie ? ' pub-list-item--azwie' : ''}`}>
+                <span className="pub-item-year">{pub.year}</span>
+                <span className="pub-item-authors">{pub.authors}</span>
+                <span className="pub-item-title">{pub.title}</span>
+                <span className="pub-item-journal">{pub.journal}</span>
+                {pub.azwie && <span className="azwie-badge">Azwie Foundation</span>}
+              </li>
+            ))}
+          </ul>
+          {pubsVisible < allPubs.length && (
+            <button className="show-more-btn" onClick={() => handleViewMore(allPubs.length, pubsVisible, setPubsVisible)}>
+              View More
+            </button>
+          )}
         </div>
       </section>
 
       {/* RESEARCH GRANTS */}
-      <section className="academic" id="grants">
+      <section className="academic" id="grants" style={{ background: 'var(--white)' }}>
         <div className="section-container reveal">
           <div className="section-label">Research Funding</div>
-          <div className="section-title">Research Grants</div>
+          <div className="section-title">Research Grants <span className="section-count">{allGrants.length}</span></div>
         </div>
         <div className="academic-content">
           <div className="grants-grid">
-            {allGrants.map((g, i) => (
+            {shownGrants.map((g, i) => (
               <div key={i} className="grant-card reveal">
                 <div className="grant-role">{g.role}</div>
                 <div className="grant-title">{g.title}</div>
@@ -139,18 +227,23 @@ export default function FounderPage() {
               </div>
             ))}
           </div>
+          {grantsVisible < allGrants.length && (
+            <button className="show-more-btn" onClick={() => handleViewMore(allGrants.length, grantsVisible, setGrantsVisible)}>
+              View More
+            </button>
+          )}
         </div>
       </section>
 
       {/* AWARDS & HONORS */}
-      <section className="academic" id="awards" style={{ background: 'var(--white)' }}>
+      <section className="academic" id="awards">
         <div className="section-container reveal">
           <div className="section-label">Recognition</div>
-          <div className="section-title">Awards &amp; Honors</div>
+          <div className="section-title">Awards &amp; Honors <span className="section-count">{awards.length}</span></div>
         </div>
         <div className="academic-content">
           <div className="awards-grid">
-            {awards.map((a, i) => (
+            {shownAwards.map((a, i) => (
               <div key={i} className="award-card reveal">
                 <div className="award-year">{a.year}</div>
                 <div className="award-title">{a.title}</div>
@@ -158,10 +251,15 @@ export default function FounderPage() {
               </div>
             ))}
           </div>
+          {awardsVisible < awards.length && (
+            <button className="show-more-btn" onClick={() => handleViewMore(awards.length, awardsVisible, setAwardsVisible)}>
+              View More
+            </button>
+          )}
 
-          <h3 className="subsection-title reveal" style={{ marginTop: '3rem' }}>Fellowships &amp; Scholarships</h3>
+          <h3 className="subsection-title reveal" style={{ marginTop: '3rem' }}>Fellowships &amp; Scholarships <span className="section-count">{fellowships.length}</span></h3>
           <div className="fellowships-list">
-            {fellowships.map((f, i) => (
+            {shownFellowships.map((f, i) => (
               <div key={i} className="fellowship-item reveal">
                 <span className="fellowship-year">{f.year}</span>
                 <span className="fellowship-title">{f.title}</span>
@@ -169,6 +267,11 @@ export default function FounderPage() {
               </div>
             ))}
           </div>
+          {fellowshipsVisible < fellowships.length && (
+            <button className="show-more-btn" onClick={() => handleViewMore(fellowships.length, fellowshipsVisible, setFellowshipsVisible)}>
+              View More
+            </button>
+          )}
         </div>
       </section>
 

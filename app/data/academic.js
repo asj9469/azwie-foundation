@@ -241,9 +241,9 @@ export const globalExperience = [
 
 export const educationData = [
   // { degree: 'MS \u2014 Mental Health Counseling', school: 'University of Pennsylvania, Graduate School of Education', year: 'Summer 2026 \u2013 Present', current: true },
-  { degree: 'PhD \u2014 Research & Theory Development in Nursing & Health Sciences', school: 'New York University, College of Nursing', year: 'September 2005', note: 'Doctoral Valedictorian Award, 2005\u20132006' },
-  { degree: 'MPH \u2014 Epidemiology & Biostatistics', school: 'Seoul National University, Graduate School of Public Health', year: 'February 2000' },
-  { degree: 'BSN \u2014 Nursing', school: 'Korea University, College of Nursing', year: 'February 1998' },
+  { degree: 'PhD \u2014 Research & Theory Development in Nursing & Health Sciences', school: 'New York University, College of Nursing', year: '2002 - 2005', note: 'Doctoral Valedictorian Award, 2005\u20132006' },
+  { degree: 'MPH \u2014 Epidemiology & Biostatistics', school: 'Seoul National University, Graduate School of Public Health', year: '1998 - 2000' },
+  { degree: 'BSN \u2014 Nursing', school: 'Korea University, College of Nursing', year: '1993 - 1998' },
 ]
 
 export const mediaItems = [
