@@ -17,7 +17,7 @@ import {
   books,
   lectures,
   professionalService,
-} from '../data/academic'
+} from '../data/data'
 
 const MOBILE_LIMIT = 3
 const DESKTOP_LIMIT = 6
@@ -124,9 +124,7 @@ export default function FounderPage() {
             <span>Photo</span>
           </div>
           <div className="founder-hero-text">
-            <div className="section-label">Our Founder</div>
-            <h1 className="founder-hero-name">Dr. Ji-Young An</h1>
-            <p className="founder-hero-title">PhD, MPH, BSN</p>
+            <h1 className="founder-hero-name">Dr. Jiyoung An</h1>
             <p className="founder-hero-intro">
               A distinguished researcher and educator with decades of experience across five major universities and global health organizations including the WHO. Dr. An&apos;s work spans health informatics, public health, nursing science, and healthcare design.
             </p>
@@ -155,7 +153,6 @@ export default function FounderPage() {
       {/* ACADEMIC APPOINTMENTS & GLOBAL EXPERIENCE */}
       <section className="appointments-section" id="appointments">
         <div className="section-container reveal">
-          <div className="section-label">Academic Activities</div>
           <div className="section-title">Academic Appointments<br />&amp; Global Experience</div>
         </div>
         <div className="academic-cols">
@@ -278,7 +275,6 @@ export default function FounderPage() {
       {/* BOOKS & INVITED LECTURES */}
       <section className="academic" id="lectures">
         <div className="section-container reveal">
-          <div className="section-label">Scholarship</div>
           <div className="section-title">Books &amp; Invited Lectures</div>
         </div>
         <div className="academic-content">
@@ -314,11 +310,11 @@ export default function FounderPage() {
         </div>
         <div className="academic-content">
           <h4 className="service-subtitle reveal">Editorial Boards</h4>
-          <div className="service-boards">
+          <div className="editorial-grid">
             {professionalService.editorialBoards.map((eb, i) => (
-              <div key={i} className="fellowship-item reveal">
-                <span className="fellowship-title">{eb.journal}</span>
-                <span className="fellowship-source">{eb.period}</span>
+              <div key={i} className="editorial-card reveal">
+                <span className="editorial-journal">{eb.journal}</span>
+                <span className="editorial-period">{eb.period}</span>
               </div>
             ))}
           </div>

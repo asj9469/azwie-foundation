@@ -554,6 +554,8 @@ section {
   border: 1px solid rgba(45, 90, 61, 0.06);
   position: relative;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
 .pub-card::before {
@@ -632,6 +634,7 @@ section {
 
 .pub-card .azwie-badge {
   display: inline-flex;
+  align-self: flex-start;
   align-items: center;
   gap: 0.3rem;
   background: var(--gold-pale);
@@ -640,7 +643,7 @@ section {
   border-radius: var(--radius-xl);
   font-size: 0.75rem;
   font-weight: 600;
-  margin-top: 0.8rem;
+  margin-top: auto;
   letter-spacing: 0.04em;
 }
 
@@ -1091,6 +1094,63 @@ section {
   flex-direction: column;
   gap: 0.6rem;
   margin-bottom: 0.5rem;
+}
+
+.editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+.editorial-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--white);
+  border-radius: var(--radius-md);
+  padding: 1.6rem;
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(45, 90, 61, 0.06);
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.editorial-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--gold), var(--gold-light));
+  border-radius: 2px;
+}
+
+.editorial-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-medium);
+  background: #FFFDF8;
+  border-color: var(--gold-pale);
+}
+
+.editorial-journal {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--green-deep);
+  line-height: 1.4;
+  margin-bottom: 0.5rem;
+}
+
+.editorial-period {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-top: auto;
+  padding-top: 0.5rem;
 }
 
 /* ===== COMMUNITY ENGAGEMENT ===== */
@@ -1616,6 +1676,10 @@ section {
   }
 
   .books-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .editorial-grid {
     grid-template-columns: 1fr;
   }
 

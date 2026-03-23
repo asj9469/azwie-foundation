@@ -3,7 +3,7 @@ export const featuredPubs = [
     year: '2025',
     authors: 'Chun, S.J., An, J.Y., Paik, J., An, S.J.L.',
     title: 'Digital Games for Cognitive Enhancement in Healthy Older Adults: A Scoping Review',
-    journal: 'Games For Health Journal',
+    journal: 'Games for Health Journal. 2026;15(1):1-13',
     doi: 'https://doi.org/10.1177/2161783X251397928',
     azwie: true,
   },
@@ -101,23 +101,22 @@ export const awards = [
   { year: '2018', title: 'Rutgers Global Event Co-Sponsorship Award', source: 'Rutgers University' },
   { year: '2018', title: 'Open and Affordable Textbooks Award', source: 'Rutgers University Libraries' },
   { year: '2013', title: 'Best Paper Award, MITA2013', source: 'Bali, Indonesia' },
-  { year: '2008', title: 'Faculty Research Award', source: 'Rutgers University College of Nursing' },
+  { year: '2008', title: 'Faculty Research Award', source: 'Rutgers University' },
   { year: '2007', title: 'Provost\'s Tenure Track Faculty Travel Award', source: 'Rutgers University' },
   { year: '2006', title: 'Doctoral Valedictorian Award', source: 'New York University' },
   { year: '2005', title: 'Peer-Reviewed Poster Presentation Award', source: 'University of Maryland' },
   { year: '2004', title: 'Rudin Family Student Award', source: 'New York University' },
   { year: '2004', title: 'Travel Award for Student Research', source: 'New York University' },
-  { year: '2004', title: 'First Prize, Special Student Poster Session', source: 'Eastern Nursing Research Society (ENRS)' },
+  { year: '2004', title: 'First Prize, Special Student Poster Session', source: 'Eastern Nursing Research Society' },
 ]
 
 export const fellowships = [
-  { year: '2018', title: 'Cohort of Engaged Civic Learning Faculty Fellows', source: 'Rutgers University' },
-  { year: '2017', title: 'PCNA Annual Symposium Scholarship', source: 'Denver, CO' },
+  { year: '2018', title: 'Cohort of Engaged Civic Learning Faculty Fellows', source: 'Rutgers University, The State University of New Jersey' },
+  { year: '2017', title: 'Annual Symposium Scholarship', source: 'Preventive Cardiovascular Nurses Association' },
   { year: '2016', title: 'Global Cardiovascular Nurses Leadership Forum', source: 'Barcelona, Spain' },
-  { year: '2004', title: 'Summer Institute in Nursing Informatics', source: 'University of Maryland' },
-  { year: '2002\u20132005', title: 'Dean\'s Fellow', source: 'NYU Steinhardt School' },
-  { year: '1998\u20131999', title: 'Graduate School Fellowship', source: 'Seoul National University' },
-  { year: '1995\u20131997', title: 'Academic Scholarship', source: 'Korea University' },
+  { year: '2006', title: 'The NYU College of Nursing\'s 2005-2006 Doctoral Valedictorian Award', source: 'New York University' },
+  { year: '2002\u20132005', title: 'Dean\'s Fellow', source: 'New York University' },
+  { year: '2004', title: 'The 14th Summer Institute in Nursing Informatics', source: 'University of Maryland' },
 ]
 
 export const books = [
@@ -128,8 +127,8 @@ export const books = [
 
 export const lectures = [
   { year: '2016', title: 'Healthcare Design and Infection Control', venue: '3M Korea / Seoul National University' },
-  { year: '2015', title: 'A Case of Convergence in Healthcare', venue: 'UMass-Boston' },
-  { year: '2015', title: '2015 MERS Epidemic and Public Health Response', venue: 'APAN, Kuala Lumpur, Malaysia' },
+  { year: '2015', title: 'A Case of Convergence in Healthcare', venue: 'University of Massachusetts-Boston' },
+  { year: '2015', title: '2015 MERS Epidemic and Public Health Response', venue: 'Asia Pacific Advanced Network, Kuala Lumpur, Malaysia' },
   { year: '2007', title: 'Nursing Informatics and Its Theoretical Foundations', venue: 'Englewood Hospital / William Paterson University' },
 ]
 
@@ -141,25 +140,25 @@ export const professionalService = {
   ],
   reviewerJournals: [
     'Women & Health',
-    'Int\'l J Quality in Health Care',
+    'International Journal of Quality in Health Care',
     'PLOS ONE',
     'Research in Nursing and Health',
     'BMC Health Service Research',
-    'Int\'l J Medical Informatics',
+    'International Journal of Medical Informatics',
     'Healthcare Informatics Research',
     'Nursing and Health Sciences',
     'Archives of Design Research',
-    'J Korea Society Health Informatics',
-    'J Integrated Design Research',
-    'J Medical Internet Research',
-    'J Marriage and Family',
+    'Journal of Korea Society Health Informatics',
+    'Journal of Integrated Design Research',
+    'Journal of Medical Internet Research',
+    'Journal of Marriage and Family',
     'Social Science & Medicine',
   ],
   committees: [
-    { year: '2010\u20132011', title: 'International Affairs Committee', org: 'AMIA' },
-    { year: '2007', title: 'NI Working Group Nominating Committee', org: 'AMIA' },
-    { year: '2006', title: 'Student Award Judge, NI2006', org: 'NI2006 Conference' },
-    { year: '2005', title: 'Conference Planning Committee', org: 'Eastern Nursing Research Society (ENRS)' },
+    { year: '2010\u20132011', title: 'International Affairs Committee', org: 'American Medical Informatics Association' },
+    { year: '2007', title: 'NI Working Group Nominating Committee', org: 'American Medical Informatics Association' },
+    { year: '2006', title: 'Student Award Judge', org: 'Nursing Informatics 2006' },
+    { year: '2005', title: 'Conference Planning Committee', org: 'Eastern Nursing Research Society' },
   ],
 }
 
@@ -226,7 +225,7 @@ export const focusAreas = [
 export const academicAppointments = [
   { icon: '\uD83D\uDDFD', name: 'New York University' },
   { icon: '\uD83C\uDF32', name: 'Stanford University' },
-  { icon: '\uD83D\uDD34', name: 'Rutgers University' },
+  { icon: '\uD83D\uDD34', name: 'Rutgers University, The State University of New Jersey' },
   { icon: '\uD83C\uDFEB', name: 'Seoul National University' },
   { icon: '\uD83C\uDF3A', name: 'University of Hawai\u2019i' },
 ]
@@ -235,15 +234,15 @@ export const globalExperience = [
   { name: 'World Health Organization', abbr: 'WHO' },
   { name: 'Korea International Cooperation Agency', abbr: 'KOICA' },
   { name: 'Korea National Institute of Health', abbr: 'KNIH' },
-  { name: 'Korea Disease Control and Prevention Agency', abbr: 'KDCA' },
+  { name: 'Korea Disease Control and Prevention Agency', abbr: 'KCDC' },
   { name: 'Korea Institute for Health and Social Affairs', abbr: 'KIHASA' },
 ]
 
 export const educationData = [
-  // { degree: 'MS \u2014 Mental Health Counseling', school: 'University of Pennsylvania, Graduate School of Education', year: 'Summer 2026 \u2013 Present', current: true },
-  { degree: 'PhD \u2014 Research & Theory Development in Nursing & Health Sciences', school: 'New York University, College of Nursing', year: '2002 - 2005', note: 'Doctoral Valedictorian Award, 2005\u20132006' },
-  { degree: 'MPH \u2014 Epidemiology & Biostatistics', school: 'Seoul National University, Graduate School of Public Health', year: '1998 - 2000' },
-  { degree: 'BSN \u2014 Nursing', school: 'Korea University, College of Nursing', year: '1993 - 1998' },
+  { degree: 'PhD \u2014 Research and Theory Development in Nursing & Health Sciences', school: 'New York University, College of Nursing, New York, NY', year: 'September 2005', candidacy: 'The effectiveness of Internet interventions for Health consumers', dissertation: 'Correlates and Predictors of Consumers\u2019 Health Information and Services Usage Behavior on the Internet: A Structural Equation Modeling Approach' },
+  // { degree: 'MS \u2014 Mental Health Counseling', school: 'University of Pennsylvania, Graduate School of Education, Philadelphia, PA', year: 'Summer 2026 \u2013', current: true },
+  { degree: 'MPH \u2014 Public Health (Epidemiology & Biostatistics)', school: 'Seoul National University, Graduate School of Public Health, Seoul, Korea', year: 'February 2000', thesis: 'An analysis of health counseling by the Internet' },
+  { degree: 'BS \u2014 Nursing', school: 'Korea University, College of Nursing, Seoul, Korea', year: 'February 1998' },
 ]
 
 export const mediaItems = [

@@ -8,11 +8,10 @@ import Footer from './components/Footer'
 import Carousel from './components/Carousel'
 import {
   featuredPubs,
-  featuredGrants,
   focusAreas,
   communityData,
   mediaItems,
-} from './data/academic'
+} from './data/data'
 
 export default function Home() {
   const lenisRef = useRef(null)
@@ -68,11 +67,34 @@ export default function Home() {
           </div>
           <h1><strong>Azwie</strong> Foundation</h1>
           <p className="hero-tagline">Bridging Health, Culture, and Community</p>
-          <p className="hero-tagline-kr">건강, 문화, 그리고 지역사회를 연결합니다</p>
           <div className="hero-scroll-hint">
             <a href="#about" onClick={(e) => { e.preventDefault(); lenisRef.current ? lenisRef.current.scrollTo('#about') : document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' }) }}>
               Explore Our Work <span className="scroll-arrow">&darr;</span>
             </a>
+          </div>
+        </div>
+      </section>
+
+      {/* FOUNDER TEASER */}
+      <section className="founder-teaser" id="founder-teaser">
+        <div className="section-container">
+          <div className="section-label reveal">Founder</div>
+          <div className="section-title reveal">Dr. Jiyoung An</div>
+        </div>
+        <div className="founder-teaser-grid reveal">
+          <div className="founder-teaser-photo">
+            <span>Photo</span>
+          </div>
+          <div className="founder-teaser-text">
+            <p>
+              Dr. Jiyoung An is a distinguished researcher and educator whose career spans five major universities, global health organizations including the WHO, and over 50 peer-reviewed publications. Her interdisciplinary work bridges health informatics, public health, nursing science, and healthcare design.
+            </p>
+            <p>
+              With academic appointments at NYU, Stanford, Rutgers, Seoul National University, and the University of Hawai&apos;i, Dr. An brings a uniquely global perspective to health research and community service.
+            </p>
+            <Link href="/founder" className="founder-cta-btn">
+              View Full Profile &rarr;
+            </Link>
           </div>
         </div>
       </section>
@@ -93,7 +115,7 @@ export default function Home() {
           <div className="about-text reveal">
             <h3>Our Mission</h3>
             <p>
-              The Azwie Foundation is dedicated to improving health outcomes through interdisciplinary research, education, and community engagement. Founded by <strong>Dr. Ji-Young An, PhD, MPH, BSN</strong>, the Foundation bridges academic expertise with real-world impact — particularly for immigrant communities, multicultural families, and underserved populations.
+              The Azwie Foundation is dedicated to improving health outcomes through interdisciplinary research, education, and community engagement. Founded by <strong>Dr. Jiyoung An, PhD, MPH, BSN</strong>, the Foundation bridges academic expertise with real-world impact — particularly for immigrant communities, multicultural families, and underserved populations.
             </p>
             <p>
               With deep roots in both Korean and American public health systems, the Foundation draws on decades of academic experience at institutions including New York University, Stanford University, Seoul National University, and Rutgers University, as well as global partnerships with organizations such as the WHO, KOICA, and Korea&apos;s National Institute of Health.
@@ -113,41 +135,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CREDENTIALS */}
-      <section className="credentials-section" id="credentials">
-        <div className="section-container">
-          <div className="section-label reveal">Credentials</div>
-          <div className="section-title reveal">Founded on Decades<br />of Research &amp; Service</div>
-        </div>
-        <div className="credentials-grid reveal">
-          <div className="credential-card">
-            <div className="card-icon">🎓</div>
-            <h4>Education</h4>
-            <p>PhD — NYU<br />MPH — Seoul National<br />{/* MS — UPenn<br /> */}BSN — Korea University</p>
-          </div>
-          <div className="credential-card">
-            <div className="card-icon">📚</div>
-            <h4>Publications</h4>
-            <p>50+ peer-reviewed articles in international journals</p>
-          </div>
-          <div className="credential-card">
-            <div className="card-icon">🌍</div>
-            <h4>Global Reach</h4>
-            <p>WHO, KOICA, KNIH, KDCA, KIHASA</p>
-          </div>
-          <div className="credential-card">
-            <div className="card-icon">🏛</div>
-            <h4>Academic Posts</h4>
-            <p>NYU, Stanford, Rutgers, Seoul National, UH</p>
-          </div>
-        </div>
-      </section>
-
       {/* COMMUNITY */}
       <section className="community" id="community">
         <div className="section-container reveal">
-          <div className="section-label">Community Engagement</div>
-          <div className="section-title">Making a Difference</div>
+          <div className="section-title">Community Engagement</div>
           <p className="section-desc">
             From cultural exchange programs to youth wellness initiatives, the Azwie Foundation brings research into action across four pillars of community engagement.
           </p>
@@ -159,7 +150,6 @@ export default function Home() {
                 <div className="community-card-header">
                   <div className="community-card-icon">{cat.icon}</div>
                   <h3>{cat.title}</h3>
-                  <p>{cat.description}</p>
                 </div>
                 <Carousel slides={cat.slides} interval={4500 + Math.random() * 1500} />
               </div>
@@ -171,20 +161,15 @@ export default function Home() {
       {/* RESEARCH & PUBLICATIONS */}
       <section className="academic" id="research">
         <div className="section-container reveal">
-          <div className="section-label">Research &amp; Publications</div>
-          <div className="section-title">Peer-Reviewed Research</div>
-          <p className="section-desc">
-            Peer-reviewed publications spanning health informatics, public health, nursing science, and healthcare design.
-          </p>
+          <div className="section-title">Research &amp; Publications</div>
         </div>
 
         <div className="academic-content">
-          <h3 className="subsection-title reveal">Featured Publications — Azwie Foundation Affiliated</h3>
+          <h3 className="subsection-title reveal">Azwie Foundation Affiliated Publications</h3>
           <div className="pub-featured">
             {featuredPubs.map((pub, i) => (
               <div key={i} className="pub-card reveal" style={{ animationDelay: `${i * 0.1}s` }}>
                 <div className="pub-year">{pub.year}</div>
-                <div className="pub-authors">{pub.authors}</div>
                 <div className="pub-title">{pub.title}</div>
                 <div className="pub-journal">{pub.journal}</div>
                 {pub.azwie && (
@@ -197,31 +182,13 @@ export default function Home() {
             </Link>
           </div>
 
-          <h3 className="subsection-title reveal" style={{ marginTop: '3rem' }}>Featured Research Grants</h3>
-          <div className="grants-grid">
-            {featuredGrants.map((g, i) => (
-              <div key={i} className="grant-card reveal">
-                <div className="grant-role">{g.role}</div>
-                <div className="grant-title">{g.title}</div>
-                <div className="grant-source">{g.source}</div>
-                <div className="grant-period">{g.period}</div>
-              </div>
-            ))}
-            <Link href="/founder#grants" className="grant-card grant-card--more reveal">
-              <span>View all grants &rarr;</span>
-            </Link>
-          </div>
         </div>
       </section>
 
       {/* MEDIA */}
       <section className="media" id="media">
         <div className="section-container reveal">
-          <div className="section-label">Media Expos&eacute;s</div>
           <div className="section-title">In the Spotlight</div>
-          <p className="section-desc">
-            Media coverage, interviews, and public appearances highlighting the foundation&apos;s impact and mission.
-          </p>
         </div>
         <div className="media-grid">
           {mediaItems.map((item, i) => (
@@ -239,34 +206,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FOUNDER TEASER */}
-      <section className="founder-teaser" id="founder-teaser">
-        <div className="section-container">
-          <div className="section-label reveal">Our Founder</div>
-          <div className="section-title reveal">Dr. Ji-Young An</div>
-        </div>
-        <div className="founder-teaser-grid reveal">
-          <div className="founder-teaser-photo">
-            <span>Photo</span>
-          </div>
-          <div className="founder-teaser-text">
-            <p>
-              Dr. Ji-Young An is a distinguished researcher and educator whose career spans five major universities, global health organizations including the WHO, and over 50 peer-reviewed publications. Her interdisciplinary work bridges health informatics, public health, nursing science, and healthcare design.
-            </p>
-            <p>
-              With academic appointments at NYU, Stanford, Rutgers, Seoul National University, and the University of Hawai&apos;i, Dr. An brings a uniquely global perspective to health research and community service.
-            </p>
-            <Link href="/founder" className="founder-cta-btn">
-              View Full Profile &rarr;
-            </Link>
-          </div>
-        </div>
-      </section>
-
       {/* CONTACT */}
       <section className="contact" id="contact">
         <div className="section-container reveal">
-          <div className="section-label">Get in Touch</div>
           <div className="section-title">Contact Us</div>
           <p className="section-desc">
             Interested in our work or looking to collaborate? We&apos;d love to hear from you.

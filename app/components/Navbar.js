@@ -93,7 +93,7 @@ export default function Navbar({ variant = 'main' }) {
         {variant === 'main' && (
           <li>
             <Link href="/founder" className="founder-nav-link" onClick={() => setMobileOpen(false)}>
-              Our Founder &rarr;
+              Founder &rarr;
             </Link>
           </li>
         )}
