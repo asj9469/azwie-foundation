@@ -6,8 +6,9 @@ import TreeIcon from './TreeIcon'
 
 const mainNavItems = [
   { label: 'About', href: '#about' },
-  { label: 'Research', href: '#research' },
+  { label: 'Founder', href: '#founder' },
   { label: 'Community', href: '#community' },
+  { label: 'Research', href: '#research' },
   { label: 'Media', href: '#media' },
   { label: 'Contact', href: '#contact' },
 ]
@@ -90,13 +91,6 @@ export default function Navbar({ variant = 'main' }) {
           </li>
         ))}
 
-        {variant === 'main' && (
-          <li>
-            <Link href="/founder" className="founder-nav-link" onClick={() => setMobileOpen(false)}>
-              Founder &rarr;
-            </Link>
-          </li>
-        )}
       </ul>
 
       <button

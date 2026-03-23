@@ -75,30 +75,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FOUNDER TEASER */}
-      <section className="founder-teaser" id="founder-teaser">
-        <div className="section-container">
-          <div className="section-label reveal">Founder</div>
-          <div className="section-title reveal">Dr. Jiyoung An</div>
-        </div>
-        <div className="founder-teaser-grid reveal">
-          <div className="founder-teaser-photo">
-            <span>Photo</span>
-          </div>
-          <div className="founder-teaser-text">
-            <p>
-              Dr. Jiyoung An is a distinguished researcher and educator whose career spans five major universities, global health organizations including the WHO, and over 50 peer-reviewed publications. Her interdisciplinary work bridges health informatics, public health, nursing science, and healthcare design.
-            </p>
-            <p>
-              With academic appointments at NYU, Stanford, Rutgers, Seoul National University, and the University of Hawai&apos;i, Dr. An brings a uniquely global perspective to health research and community service.
-            </p>
-            <Link href="/founder" className="founder-cta-btn">
-              View Full Profile &rarr;
-            </Link>
-          </div>
-        </div>
-      </section>
-
       {/* ABOUT */}
       <section className="about" id="about">
         <div className="section-container">
@@ -131,6 +107,29 @@ export default function Home() {
                 </span>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FOUNDER TEASER */}
+      <section className="founder-teaser" id="founder">
+        <div className="section-container">
+          <div className="section-title reveal">Dr. Jiyoung An</div>
+        </div>
+        <div className="founder-teaser-grid reveal">
+          <div className="founder-teaser-photo">
+            <span>Photo</span>
+          </div>
+          <div className="founder-teaser-text">
+            <p>
+              Dr. Jiyoung An is a distinguished researcher and educator whose career spans five major universities, global health organizations including the WHO, and over 50 peer-reviewed publications. Her interdisciplinary work bridges health informatics, public health, nursing science, and healthcare design.
+            </p>
+            <p>
+              With academic appointments at NYU, Stanford, Rutgers, Seoul National University, and the University of Hawai&apos;i, Dr. An brings a uniquely global perspective to health research and community service.
+            </p>
+            <Link href="/founder" className="founder-cta-btn">
+              View Full Profile &rarr;
+            </Link>
           </div>
         </div>
       </section>
