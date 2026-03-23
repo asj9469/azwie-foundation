@@ -139,9 +139,6 @@ export default function Home() {
       <section className="community" id="community">
         <div className="section-container reveal">
           <div className="section-title">Community Engagement</div>
-          <p className="section-desc">
-            From cultural exchange programs to youth wellness initiatives, the Azwie Foundation brings research into action across four pillars of community engagement.
-          </p>
         </div>
         <div className="community-content">
           <div className="community-categories">
