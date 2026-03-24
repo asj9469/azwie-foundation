@@ -22,7 +22,7 @@ const founderNavItems = [
   { label: 'Service', href: '#service' },
 ]
 
-export default function Navbar({ variant = 'main' }) {
+export default function Navbar({ variant = 'main', navItems }) {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
 
@@ -54,7 +54,8 @@ export default function Navbar({ variant = 'main' }) {
     }
   }
 
-  const hashItems = variant === 'main' ? mainNavItems : founderNavItems
+  const defaultItems = variant === 'main' ? mainNavItems : founderNavItems
+  const hashItems = navItems && navItems.length > 0 ? navItems : defaultItems
 
   return (
     <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>

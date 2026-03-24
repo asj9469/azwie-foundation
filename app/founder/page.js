@@ -1,348 +1,161 @@
-'use client'
-
-import { useEffect, useState } from 'react'
-import Lenis from 'lenis'
+import { createClient } from '@/lib/supabase/server'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
+import ClientAnimations from '../components/ClientAnimations'
+import SectionRenderer from '../components/SectionRenderer'
+
+// Fallback imports
 import {
-  academicAppointments,
-  globalExperience,
-  educationData,
+  academicAppointments as staticAppointments,
+  globalExperience as staticGlobalExp,
+  educationData as staticEducation,
   featuredPubs,
   morePubs,
   featuredGrants,
   moreGrants,
-  awards,
-  fellowships,
-  books,
-  lectures,
-  professionalService,
+  awards as staticAwards,
+  fellowships as staticFellowships,
+  books as staticBooks,
+  lectures as staticLectures,
+  professionalService as staticService,
 } from '../data/data'
 
-const MOBILE_LIMIT = 3
-const DESKTOP_LIMIT = 6
+async function getFounderData() {
+  try {
+    const supabase = createClient()
 
-export default function FounderPage() {
-  const [isMobile, setIsMobile] = useState(false)
-  const [pubsVisible, setPubsVisible] = useState(DESKTOP_LIMIT)
-  const [grantsVisible, setGrantsVisible] = useState(DESKTOP_LIMIT)
-  const [awardsVisible, setAwardsVisible] = useState(DESKTOP_LIMIT)
-  const [fellowshipsVisible, setFellowshipsVisible] = useState(DESKTOP_LIMIT)
+    // Single query for all founder page sections
+    const { data: sections } = await supabase
+      .from('website')
+      .select('*')
+      .eq('page', 'founder')
+      .eq('is_visible', true)
+      .order('sort_order')
 
-  useEffect(() => {
-    const mql = window.matchMedia('(max-width: 768px)')
-    const isMobileInitial = mql.matches
-    setIsMobile(isMobileInitial)
+    if (!sections || sections.length === 0) return null
 
-    // Reset visible counts based on initial viewport
-    const initialLimit = isMobileInitial ? MOBILE_LIMIT : DESKTOP_LIMIT
-    setPubsVisible(initialLimit)
-    setGrantsVisible(initialLimit)
-    setAwardsVisible(initialLimit)
-    setFellowshipsVisible(initialLimit)
+    // Separate navigation from content sections
+    const navRow = sections.find((s) => s.slug === 'navigation')
+    const contentSections = sections.filter((s) => s.slug !== 'navigation')
 
-    const handler = (e) => {
-      setIsMobile(e.matches)
-      const newLimit = e.matches ? MOBILE_LIMIT : DESKTOP_LIMIT
-      setPubsVisible(newLimit)
-      setGrantsVisible(newLimit)
-      setAwardsVisible(newLimit)
-      setFellowshipsVisible(newLimit)
+    return {
+      sections: contentSections,
+      navItems: navRow?.data?.items || [],
     }
-    mql.addEventListener('change', handler)
-    return () => mql.removeEventListener('change', handler)
-  }, [])
-
-  useEffect(() => {
-    const lenis = new Lenis()
-    window.lenis = lenis
-
-    function raf(time) {
-      lenis.raf(time)
-      requestAnimationFrame(raf)
-    }
-    requestAnimationFrame(raf)
-
-    return () => {
-      lenis.destroy()
-      window.lenis = null
-    }
-  }, [])
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible')
-          }
-        })
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
-    )
-
-    // Only observe elements that don't already have the 'visible' class
-    document.querySelectorAll('.reveal:not(.visible)').forEach((el) => {
-      observer.observe(el)
-    })
-
-    return () => observer.disconnect()
-  }, [pubsVisible, grantsVisible, awardsVisible, fellowshipsVisible])
-
-  const allPubs = [...featuredPubs, ...morePubs]
-  const allGrants = [...featuredGrants, ...moreGrants].sort((a, b) => {
-    const partsA = a.period.split('–').map(p => p.trim())
-    const partsB = b.period.split('–').map(p => p.trim())
-    const yearA = parseInt(partsA[partsA.length - 1])
-    const yearB = parseInt(partsB[partsB.length - 1])
-    return yearB - yearA
-  })
-
-  const shownPubs = allPubs.slice(0, pubsVisible)
-  const shownGrants = allGrants.slice(0, grantsVisible)
-  const shownAwards = awards.slice(0, awardsVisible)
-  const shownFellowships = fellowships.slice(0, fellowshipsVisible)
-
-  function handleViewMore(total, current, setter) {
-    const limit = isMobile ? MOBILE_LIMIT : DESKTOP_LIMIT
-    setter((prev) => Math.min(prev + limit, total))
+  } catch {
+    return null
   }
+}
 
-  function remaining(total, current) {
-    const left = total - current
-    return total > 10 ? Math.min(MOBILE_LIMIT, left) : left
+function getDataForSection(section) {
+  const d = section.data || {}
+  switch (d.content_type) {
+    case 'education':
+      return { education: d.items || [] }
+    case 'appointments':
+      return { appointments: d.appointments || [], globalExperience: d.global_experience || [] }
+    case 'publications':
+      return { publications: d.items || [] }
+    case 'grants':
+      return { grants: d.items || [] }
+    case 'awards':
+      return { awards: d.awards || [], fellowships: d.fellowships || [] }
+    case 'books_lectures':
+      return { books: d.books || [], lectures: d.lectures || [] }
+    case 'professional_service':
+      return {
+        editorialBoards: d.editorial_boards || [],
+        reviewerJournals: d.reviewer_journals || [],
+        committees: d.committees || [],
+      }
+    default:
+      return {}
+  }
+}
+
+export default async function FounderPage() {
+  const data = await getFounderData()
+
+  if (!data) {
+    return <StaticFallback />
   }
 
   return (
-    <>
-      <Navbar variant="founder" />
-
-      {/* FOUNDER HERO */}
-      <section className="founder-hero" id="hero">
-        <div className="founder-hero-content">
-          <div className="founder-hero-photo">
-            <span>Photo</span>
-          </div>
-          <div className="founder-hero-text">
-            <h1 className="founder-hero-name">Dr. Jiyoung An</h1>
-            <p className="founder-hero-intro">
-              A distinguished researcher and educator with decades of experience across five major universities and global health organizations including the WHO. Dr. An&apos;s work spans health informatics, public health, nursing science, and healthcare design.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* EDUCATION */}
-      <section className="education" id="education">
-        <div className="section-container reveal">
-          <div className="section-label">Education</div>
-          <div className="section-title">Academic Background</div>
-        </div>
-        <div className="edu-timeline reveal">
-          {educationData.map((edu, i) => (
-            <div key={i} className={`edu-item${edu.current ? ' edu-item--current' : ''}`}>
-              <div className="edu-degree">{edu.degree}</div>
-              <div className="edu-school">{edu.school}</div>
-              <div className="edu-year">{edu.year}</div>
-              {edu.note && <div className="edu-note">{edu.note}</div>}
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ACADEMIC APPOINTMENTS & GLOBAL EXPERIENCE */}
-      <section className="appointments-section" id="appointments">
-        <div className="section-container reveal">
-          <div className="section-title">Academic Appointments<br />&amp; Global Experience</div>
-        </div>
-        <div className="academic-cols">
-          <div className="reveal">
-            <h3 className="academic-col-title">Academic Appointments</h3>
-            <div className="appointments-list">
-              {academicAppointments.map((item, i) => (
-                <div key={i} className="appointment-item">
-                  <div className="univ-icon">{item.icon}</div>
-                  <span>{item.name}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="reveal">
-            <h3 className="academic-col-title">Global Experience</h3>
-            <div className="global-list">
-              {globalExperience.map((item, i) => (
-                <div key={i} className="global-item">
-                  <div className="org-name">{item.name}</div>
-                  <div className="org-abbr">{item.abbr}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* PUBLICATIONS */}
-      <section className="academic" id="publications">
-        <div className="section-container reveal">
-          <div className="section-label">Research &amp; Publications</div>
-          <div className="section-title">Publications <span className="section-count">{allPubs.length}</span></div>
-        </div>
-        <div className="academic-content">
-          <ul className="pub-list">
-            {shownPubs.map((pub, i) => (
-              <li key={`${pub.year}-${pub.title.substring(0,20)}-${i}`} className={`pub-list-item reveal${pub.azwie ? ' pub-list-item--azwie' : ''}`}>
-                <span className="pub-item-year">{pub.year}</span>
-                <span className="pub-item-authors">{pub.authors}</span>
-                <span className="pub-item-title">{pub.title}</span>
-                <span className="pub-item-journal">{pub.journal}</span>
-                {pub.azwie && <span className="azwie-badge">Azwie Foundation</span>}
-              </li>
-            ))}
-          </ul>
-          {pubsVisible < allPubs.length && (
-            <button className="show-more-btn" onClick={() => handleViewMore(allPubs.length, pubsVisible, setPubsVisible)}>
-              View More
-            </button>
-          )}
-        </div>
-      </section>
-
-      {/* RESEARCH GRANTS */}
-      <section className="academic" id="grants" style={{ background: 'var(--white)' }}>
-        <div className="section-container reveal">
-          <div className="section-label">Research Funding</div>
-          <div className="section-title">Research Grants <span className="section-count">{allGrants.length}</span></div>
-        </div>
-        <div className="academic-content">
-          <div className="grants-grid">
-            {shownGrants.map((g, i) => (
-              <div key={i} className="grant-card reveal">
-                <div className="grant-role">{g.role}</div>
-                <div className="grant-title">{g.title}</div>
-                <div className="grant-source">{g.source}</div>
-                <div className="grant-period">{g.period}</div>
-              </div>
-            ))}
-          </div>
-          {grantsVisible < allGrants.length && (
-            <button className="show-more-btn" onClick={() => handleViewMore(allGrants.length, grantsVisible, setGrantsVisible)}>
-              View More
-            </button>
-          )}
-        </div>
-      </section>
-
-      {/* AWARDS & HONORS */}
-      <section className="academic" id="awards">
-        <div className="section-container reveal">
-          <div className="section-label">Recognition</div>
-          <div className="section-title">Awards &amp; Honors <span className="section-count">{awards.length}</span></div>
-        </div>
-        <div className="academic-content">
-          <div className="awards-grid">
-            {shownAwards.map((a, i) => (
-              <div key={i} className="award-card reveal">
-                <div className="award-year">{a.year}</div>
-                <div className="award-title">{a.title}</div>
-                <div className="award-source">{a.source}</div>
-              </div>
-            ))}
-          </div>
-          {awardsVisible < awards.length && (
-            <button className="show-more-btn" onClick={() => handleViewMore(awards.length, awardsVisible, setAwardsVisible)}>
-              View More
-            </button>
-          )}
-
-          <h3 className="subsection-title reveal" style={{ marginTop: '3rem' }}>Fellowships &amp; Scholarships <span className="section-count">{fellowships.length}</span></h3>
-          <div className="fellowships-list">
-            {shownFellowships.map((f, i) => (
-              <div key={i} className="fellowship-item reveal">
-                <span className="fellowship-year">{f.year}</span>
-                <span className="fellowship-title">{f.title}</span>
-                <span className="fellowship-source">{f.source}</span>
-              </div>
-            ))}
-          </div>
-          {fellowshipsVisible < fellowships.length && (
-            <button className="show-more-btn" onClick={() => handleViewMore(fellowships.length, fellowshipsVisible, setFellowshipsVisible)}>
-              View More
-            </button>
-          )}
-        </div>
-      </section>
-
-      {/* BOOKS & INVITED LECTURES */}
-      <section className="academic" id="lectures">
-        <div className="section-container reveal">
-          <div className="section-title">Books &amp; Invited Lectures</div>
-        </div>
-        <div className="academic-content">
-          <h3 className="subsection-title reveal">Books &amp; Book Chapters</h3>
-          <div className="books-grid">
-            {books.map((b, i) => (
-              <div key={i} className="book-card reveal">
-                <div className="book-type">{b.type}</div>
-                <div className="book-title">{b.title}</div>
-                <div className="book-publisher">{b.publisher}, {b.year}</div>
-              </div>
-            ))}
-          </div>
-
-          <h3 className="subsection-title reveal" style={{ marginTop: '3rem' }}>Invited Lectures</h3>
-          <div className="lectures-list">
-            {lectures.map((l, i) => (
-              <div key={i} className="lecture-item reveal">
-                <span className="lecture-year">{l.year}</span>
-                <span className="lecture-title">{l.title}</span>
-                <span className="lecture-venue">{l.venue}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* PROFESSIONAL SERVICE */}
-      <section className="academic" id="service" style={{ background: 'var(--white)' }}>
-        <div className="section-container reveal">
-          <div className="section-label">Service</div>
-          <div className="section-title">Professional Service</div>
-        </div>
-        <div className="academic-content">
-          <h4 className="service-subtitle reveal">Editorial Boards</h4>
-          <div className="editorial-grid">
-            {professionalService.editorialBoards.map((eb, i) => (
-              <div key={i} className="editorial-card reveal">
-                <span className="editorial-journal">{eb.journal}</span>
-                <span className="editorial-period">{eb.period}</span>
-              </div>
-            ))}
-          </div>
-
-          <h4 className="service-subtitle reveal">Journal Reviewer</h4>
-          <div className="service-pills reveal">
-            {professionalService.reviewerJournals.map((j, i) => (
-              <span key={i} className="focus-pill">
-                <span className="focus-dot" />
-                {j}
-              </span>
-            ))}
-          </div>
-
-          <h4 className="service-subtitle reveal">Committee Memberships</h4>
-          <div className="lectures-list">
-            {professionalService.committees.map((c, i) => (
-              <div key={i} className="lecture-item reveal">
-                <span className="lecture-year">{c.year}</span>
-                <span className="lecture-title">{c.title}</span>
-                <span className="lecture-venue">{c.org}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
+    <ClientAnimations>
+      <Navbar
+        variant="founder"
+        navItems={data.navItems.map((n) => ({ label: n.label, href: n.href }))}
+      />
+      {data.sections.map((section) => (
+        <SectionRenderer
+          key={section.id}
+          section={section}
+          data={getDataForSection(section)}
+        />
+      ))}
       <Footer />
-    </>
+    </ClientAnimations>
+  )
+}
+
+// Fallback renders the original static page content
+function StaticFallback() {
+  const FounderHeroSection = require('../components/sections/FounderHeroSection').default
+  const EducationSection = require('../components/sections/EducationSection').default
+  const AppointmentsSection = require('../components/sections/AppointmentsSection').default
+  const PublicationsSection = require('../components/sections/PublicationsSection').default
+  const GrantsSection = require('../components/sections/GrantsSection').default
+  const AwardsSection = require('../components/sections/AwardsSection').default
+  const BooksLecturesSection = require('../components/sections/BooksLecturesSection').default
+  const ProfessionalServiceSection = require('../components/sections/ProfessionalServiceSection').default
+
+  const allPubs = [...featuredPubs.map(p => ({ ...p, is_azwie: p.azwie })), ...morePubs]
+  const allGrants = [...featuredGrants, ...moreGrants]
+
+  return (
+    <ClientAnimations>
+      <Navbar variant="founder" />
+      <FounderHeroSection section={{
+        title: 'Dr. Jiyoung An',
+        content_type: 'founder_hero',
+        static_content: {
+          intro: "A distinguished researcher and educator with decades of experience across five major universities and global health organizations including the WHO. Dr. An's work spans health informatics, public health, nursing science, and healthcare design.",
+        },
+      }} />
+      <EducationSection
+        section={{ label: 'Education', title: 'Academic Background', content_type: 'education' }}
+        education={staticEducation.map((e, i) => ({ ...e, id: i, is_current: e.current }))}
+      />
+      <AppointmentsSection
+        section={{ title: 'Academic Appointments\n& Global Experience', content_type: 'appointments' }}
+        appointments={staticAppointments.map((a, i) => ({ ...a, id: i }))}
+        globalExperience={staticGlobalExp.map((g, i) => ({ ...g, id: i }))}
+      />
+      <PublicationsSection
+        section={{ label: 'Research & Publications', title: 'Publications', content_type: 'publications' }}
+        publications={allPubs.map((p, i) => ({ ...p, id: i }))}
+      />
+      <GrantsSection
+        section={{ label: 'Research Funding', title: 'Research Grants', content_type: 'grants', background: 'white' }}
+        grants={allGrants.map((g, i) => ({ ...g, id: i }))}
+      />
+      <AwardsSection
+        section={{ label: 'Recognition', title: 'Awards & Honors', content_type: 'awards' }}
+        awards={staticAwards.map((a, i) => ({ ...a, id: i }))}
+        fellowships={staticFellowships.map((f, i) => ({ ...f, id: i }))}
+      />
+      <BooksLecturesSection
+        section={{ title: 'Books & Invited Lectures', content_type: 'books_lectures' }}
+        books={staticBooks.map((b, i) => ({ ...b, id: i }))}
+        lectures={staticLectures.map((l, i) => ({ ...l, id: i }))}
+      />
+      <ProfessionalServiceSection
+        section={{ label: 'Service', title: 'Professional Service', content_type: 'professional_service', background: 'white' }}
+        editorialBoards={staticService.editorialBoards.map((eb, i) => ({ ...eb, id: i }))}
+        reviewerJournals={staticService.reviewerJournals.map((name, i) => ({ name, id: i }))}
+        committees={staticService.committees.map((c, i) => ({ ...c, id: i }))}
+      />
+      <Footer />
+    </ClientAnimations>
   )
 }
