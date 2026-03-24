@@ -9,9 +9,13 @@ export default function FounderTeaserSection({ section }) {
         <div className="section-title reveal">{content.name || 'Dr. Jiyoung An'}</div>
       </div>
       <div className="founder-teaser-grid reveal">
-        <div className="founder-teaser-photo">
-          <span>Photo</span>
-        </div>
+        {content.image_url ? (
+          <img src={content.image_url} alt={content.name || 'Founder'} className="founder-teaser-photo" />
+        ) : (
+          <div className="founder-teaser-photo">
+            <span>Photo</span>
+          </div>
+        )}
         <div className="founder-teaser-text">
           <p>
             {content.bio || 'Dr. Jiyoung An is a distinguished researcher and educator whose career spans five major universities, global health organizations including the WHO, and over 50 peer-reviewed publications. Her interdisciplinary work bridges health informatics, public health, nursing science, and healthcare design.'}

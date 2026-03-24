@@ -12,9 +12,13 @@ export default function AboutSection({ section, focusAreas }) {
       </div>
       <div className="about-grid">
         <div className="about-image-wrapper reveal">
-          <div className="about-image-placeholder">
-            <span>Foundation Photo</span>
-          </div>
+          {section.static_content?.image_url ? (
+            <img src={section.static_content.image_url} alt={section.title || 'Foundation Photo'} className="about-image" />
+          ) : (
+            <div className="about-image-placeholder">
+              <span>Foundation Photo</span>
+            </div>
+          )}
           <div className="about-accent-shape" />
         </div>
         <div className="about-text reveal">

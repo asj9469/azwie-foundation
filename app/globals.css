@@ -406,6 +406,14 @@ section {
   overflow: hidden;
 }
 
+img.about-image {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  display: block;
+}
+
 .about-image-placeholder::before {
   content: '';
   position: absolute;

@@ -6,6 +6,7 @@ import { createClient } from '@/lib/supabase/client'
 import Link from 'next/link'
 import AdminHeader from '../../components/AdminHeader'
 import FormField from '../../components/FormField'
+import ImageUploader from '../../components/ImageUploader'
 import RichTextEditor from '../../components/RichTextEditor'
 import StringListEditor from '../../components/StringListEditor'
 import ObjectListEditor from '../../components/ObjectListEditor'
@@ -104,6 +105,23 @@ export default function EditFounderSectionPage() {
 
           <FormField label="Visible" name="is_visible" type="checkbox" value={section.is_visible} onChange={(e) => handleChange('is_visible', e.target.checked)} />
 
+          {/* Section Photo */}
+          {['founder_hero', 'founder_teaser'].includes(section.data?.content_type || section.slug) && (
+            <div className="mt-6 border-t pt-4">
+              <h3 className="text-lg font-medium text-gray-900 mb-3">Section Photo</h3>
+              {section.data?.image_url ? (
+                <div className="flex items-start gap-4 mb-2">
+                  <img src={section.data.image_url} alt="Section photo" className="w-32 h-40 object-cover rounded-lg shadow" />
+                  <div className="flex flex-col gap-2">
+                    <button type="button" onClick={() => handleDataChange('image_url', '')} className="text-sm text-red-600 hover:text-red-800">Remove photo</button>
+                  </div>
+                </div>
+              ) : (
+                <ImageUploader onUpload={(url) => handleDataChange('image_url', url)} />
+              )}
+            </div>
+          )}
+
           {/* Rich text editor for custom sections */}
           {section.data?.content_type === 'custom' && (
             <div className="mt-6 border-t pt-4">
@@ -126,7 +144,7 @@ export default function EditFounderSectionPage() {
             <div className="mt-6 border-t pt-4">
               <h3 className="text-lg font-medium text-gray-900 mb-4">Section Data</h3>
               {Object.entries(section.data)
-                .filter(([key]) => !['content_type', 'label', 'subtitle', 'background', 'component_style', 'tiptap', 'html'].includes(key))
+                .filter(([key]) => !['content_type', 'label', 'subtitle', 'background', 'component_style', 'tiptap', 'html', 'image_url'].includes(key))
                 .map(([key, value]) => {
                   const prettyLabel = key.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
 
