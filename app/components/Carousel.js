@@ -49,14 +49,14 @@ export default function Carousel({ slides, autoPlay = true, interval = 4000 }) {
               <button
                 key={i}
                 className={`carousel-dot ${i === current ? 'active' : ''}`}
-                onClick={() => handleManual(() => setCurrent(i))}
+                onClick={(e) => { e.stopPropagation(); handleManual(() => setCurrent(i)) }}
                 aria-label={`Go to slide ${i + 1}`}
               />
             ))}
           </div>
           <div className="carousel-controls">
-            <button className="carousel-btn" onClick={() => handleManual(prev)} aria-label="Previous">&lsaquo;</button>
-            <button className="carousel-btn" onClick={() => handleManual(next)} aria-label="Next">&rsaquo;</button>
+            <button className="carousel-btn" onClick={(e) => { e.stopPropagation(); handleManual(prev) }} aria-label="Previous">&lsaquo;</button>
+            <button className="carousel-btn" onClick={(e) => { e.stopPropagation(); handleManual(next) }} aria-label="Next">&rsaquo;</button>
           </div>
         </>
       )}

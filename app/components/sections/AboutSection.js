@@ -5,7 +5,7 @@ export default function AboutSection({ section, focusAreas }) {
   return (
     <section className="about" id="about">
       <div className="section-container">
-        <div className="section-label reveal">{section.label || 'About the Foundation'}</div>
+        <div className="section-label reveal">{section.label}</div>
         <div className="section-title reveal" dangerouslySetInnerHTML={{
           __html: (section.title || '').replace(/\n/g, '<br />')
         }} />

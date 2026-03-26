@@ -4,7 +4,8 @@ export default function CommunitySection({ section, categories }) {
   return (
     <section className="community" id="community">
       <div className="section-container reveal">
-        <div className="section-title">{section.title || 'Community Engagement'}</div>
+        <div className="section-label reveal">{section.label}</div>
+        <div className="section-title">{section.title}</div>
       </div>
       <div className="community-content">
         <div className="community-categories">

@@ -4,6 +4,7 @@ export default function ContactSection({ section }) {
   return (
     <section className="contact" id="contact">
       <div className="section-container reveal">
+        <div className="section-label reveal">{section.label}</div>
         <div className="section-title">{section.title || 'Contact Us'}</div>
         <p className="section-desc">
           {content.description || "Interested in our work or looking to collaborate? We'd love to hear from you."}

@@ -6,10 +6,11 @@ export default function PublicationsPreviewSection({ section, publications }) {
   return (
     <section className="academic" id="research">
       <div className="section-container reveal">
+        <div className="section-label reveal">{section.label}</div>
         <div className="section-title">{section.title || 'Research & Publications'}</div>
       </div>
       <div className="academic-content">
-        <h3 className="subsection-title reveal">Azwie Foundation Affiliated Publications</h3>
+        <h3 className="subsection-title reveal">{section.static_content?.affiliated_heading || 'Azwie Foundation Affiliated Publications'}</h3>
         <div className="pub-featured">
           {featured.map((pub, i) => (
             <div key={pub.id || i} className="pub-card reveal" style={{ animationDelay: `${i * 0.1}s` }}>

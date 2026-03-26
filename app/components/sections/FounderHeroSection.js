@@ -12,7 +12,8 @@ export default function FounderHeroSection({ section }) {
           </div>
         )}
         <div className="founder-hero-text">
-          <h1 className="founder-hero-name">{section.title || 'Dr. Jiyoung An'}</h1>
+          <div className="section-label reveal">{section.label}</div>
+          <h1 className="founder-hero-name">{section.title}</h1>
           <p className="founder-hero-intro">
             {content.intro || ''}
           </p>

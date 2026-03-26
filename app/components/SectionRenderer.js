@@ -46,7 +46,7 @@ function normalizeSection(section) {
   const d = section.data || {}
   return {
     ...section,
-    label: d.label || section.title,
+    label: d.label || '',
     subtitle: d.subtitle,
     description: d.description,
     background: d.background || 'default',

@@ -58,16 +58,29 @@ export default function Navbar({ variant = 'main', navItems }) {
   const hashItems = navItems && navItems.length > 0 ? navItems : defaultItems
 
   return (
-    <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
-      {variant === 'main' ? (
-        <a href="#hero" className="nav-logo" onClick={(e) => { e.preventDefault(); scrollTo('hero') }}>
-          Azwie Foundation
-        </a>
-      ) : (
-        <Link href="/" className="nav-logo">
-          Azwie Foundation
-        </Link>
-      )}
+    <>
+      <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
+        {variant === 'main' ? (
+          <a href="#hero" className="nav-logo" onClick={(e) => { e.preventDefault(); scrollTo('hero') }}>
+            Azwie Foundation
+          </a>
+        ) : (
+          <Link href="/" className="nav-logo">
+            Azwie Foundation
+          </Link>
+        )}
+
+      </nav>
+
+      <button
+        className="mobile-toggle"
+        onClick={() => setMobileOpen(!mobileOpen)}
+        aria-label="Toggle menu"
+      >
+        <span style={mobileOpen ? { transform: 'rotate(45deg) translate(5px, 5px)' } : {}} />
+        <span style={mobileOpen ? { opacity: 0 } : {}} />
+        <span style={mobileOpen ? { transform: 'rotate(-45deg) translate(5px, -5px)' } : {}} />
+      </button>
 
       <ul className={`nav-links ${mobileOpen ? 'open' : ''}`}>
         {variant === 'founder' && (
@@ -91,18 +104,7 @@ export default function Navbar({ variant = 'main', navItems }) {
             </a>
           </li>
         ))}
-
       </ul>
-
-      <button
-        className="mobile-toggle"
-        onClick={() => setMobileOpen(!mobileOpen)}
-        aria-label="Toggle menu"
-      >
-        <span style={mobileOpen ? { transform: 'rotate(45deg) translate(5px, 5px)' } : {}} />
-        <span style={mobileOpen ? { opacity: 0 } : {}} />
-        <span style={mobileOpen ? { transform: 'rotate(-45deg) translate(5px, -5px)' } : {}} />
-      </button>
-    </nav>
+    </>
   )
 }

@@ -8,7 +8,7 @@ export default function ProfessionalServiceSection({ section, editorialBoards, r
         <div className="section-title">{section.title || 'Professional Service'}</div>
       </div>
       <div className="academic-content">
-        <h4 className="service-subtitle reveal">Editorial Boards</h4>
+        <h4 className="service-subtitle reveal">{section.static_content?.editorial_heading || 'Editorial Boards'}</h4>
         <div className="editorial-grid">
           {(editorialBoards || []).map((eb, i) => (
             <div key={eb.id || i} className="editorial-card reveal">
@@ -18,7 +18,7 @@ export default function ProfessionalServiceSection({ section, editorialBoards, r
           ))}
         </div>
 
-        <h4 className="service-subtitle reveal">Journal Reviewer</h4>
+        <h4 className="service-subtitle reveal">{section.static_content?.reviewer_heading || 'Journal Reviewer'}</h4>
         <div className="service-pills reveal">
           {(reviewerJournals || []).map((j, i) => (
             <span key={j.id || i} className="focus-pill">
@@ -28,7 +28,7 @@ export default function ProfessionalServiceSection({ section, editorialBoards, r
           ))}
         </div>
 
-        <h4 className="service-subtitle reveal">Committee Memberships</h4>
+        <h4 className="service-subtitle reveal">{section.static_content?.committees_heading || 'Committee Memberships'}</h4>
         <div className="lectures-list">
           {(committees || []).map((c, i) => (
             <div key={c.id || i} className="lecture-item reveal">

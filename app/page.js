@@ -94,6 +94,7 @@ export default async function Home() {
 function StaticFallback() {
   const Link = require('next/link').default
   const Carousel = require('./components/Carousel').default
+  const MediaSectionComp = require('./components/sections/MediaSection').default
 
   return (
     <ClientAnimations>
@@ -194,23 +195,7 @@ function StaticFallback() {
         </div>
       </section>
 
-      <section className="media" id="media">
-        <div className="section-container reveal">
-          <div className="section-title">In the Spotlight</div>
-        </div>
-        <div className="media-grid">
-          {mediaItems.map((item, i) => (
-            <div key={i} className="media-card reveal">
-              <div className="media-card-image"><span>Media Photo</span></div>
-              <div className="media-card-body">
-                <h4>{item.title}</h4>
-                <p>{item.description}</p>
-                <div className="media-date">{item.date}</div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+      <MediaSectionComp section={{ title: 'In the Spotlight' }} mediaItems={mediaItems} />
 
       <section className="contact" id="contact">
         <div className="section-container reveal">

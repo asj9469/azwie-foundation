@@ -134,6 +134,18 @@ export function useSectionCrud({ page, slug, dataKey, emptyForm = {} }) {
     setConfirmDelete(null)
   }
 
+  async function handleReorder(newItems) {
+    const newSectionData = { ...sectionData, [dataKey]: newItems }
+    const { error } = await updateSectionData(supabase, page, slug, newSectionData)
+    if (error) {
+      setMessage({ type: 'error', text: 'Failed to reorder.' })
+    } else {
+      setItems(newItems)
+      setSectionData(newSectionData)
+      await revalidatePublicPages()
+    }
+  }
+
   const setField = useCallback((e) => {
     const { name, value, type, checked } = e.target
     setForm((prev) => ({ ...prev, [name]: type === 'checkbox' ? checked : value }))
@@ -155,5 +167,6 @@ export function useSectionCrud({ page, slug, dataKey, emptyForm = {} }) {
     handleSave,
     handleDeleteClick,
     handleDeleteConfirm,
+    handleReorder,
   }
 }

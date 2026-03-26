@@ -59,7 +59,7 @@ export default function AwardsSection({ section, awards, fellowships }) {
         )}
 
         <h3 className="subsection-title reveal" style={{ marginTop: '3rem' }}>
-          Fellowships &amp; Scholarships <span className="section-count">{allFellowships.length}</span>
+          {section.static_content?.fellowships_heading || 'Fellowships & Scholarships'} <span className="section-count">{allFellowships.length}</span>
         </h3>
         <div className="fellowships-list">
           {shownFellowships.map((f, i) => (

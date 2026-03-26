@@ -9,10 +9,11 @@ export default function BooksLecturesSection({ section, books, lectures }) {
   return (
     <section className="academic" id="lectures">
       <div className="section-container reveal">
+        <div className="section-label reveal">{section.label}</div>
         <div className="section-title">{section.title || 'Books & Invited Lectures'}</div>
       </div>
       <div className="academic-content">
-        <h3 className="subsection-title reveal">Books &amp; Book Chapters</h3>
+        <h3 className="subsection-title reveal">{section.static_content?.books_heading || 'Books & Book Chapters'}</h3>
         <div className="books-grid">
           {(books || []).map((b, i) => (
             <div
@@ -43,7 +44,7 @@ export default function BooksLecturesSection({ section, books, lectures }) {
           ))}
         </div>
 
-        <h3 className="subsection-title reveal" style={{ marginTop: '3rem' }}>Invited Lectures</h3>
+        <h3 className="subsection-title reveal" style={{ marginTop: '3rem' }}>{section.static_content?.lectures_heading || 'Invited Lectures'}</h3>
         <div className="lectures-list">
           {(lectures || []).map((l, i) => (
             <div key={l.id || i} className="lecture-item reveal">
