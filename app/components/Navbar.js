@@ -70,41 +70,76 @@ export default function Navbar({ variant = 'main', navItems }) {
           </Link>
         )}
 
+        <ul className="nav-links">
+          {variant === 'founder' && (
+            <li>
+              <Link href="/" className="back-link">
+                &larr; Foundation Home
+              </Link>
+            </li>
+          )}
+
+          {hashItems.map((item) => (
+            <li key={item.label}>
+              <a
+                href={item.href}
+                onClick={(e) => {
+                  e.preventDefault()
+                  scrollTo(item.href.replace('#', ''))
+                }}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <button
+          className="mobile-toggle"
+          onClick={() => setMobileOpen(!mobileOpen)}
+          aria-label="Toggle menu"
+        >
+          <span style={mobileOpen ? { transform: 'rotate(45deg) translate(5px, 5px)' } : {}} />
+          <span style={mobileOpen ? { opacity: 0 } : {}} />
+          <span style={mobileOpen ? { transform: 'rotate(-45deg) translate(5px, -5px)' } : {}} />
+        </button>
       </nav>
 
-      <button
-        className="mobile-toggle"
-        onClick={() => setMobileOpen(!mobileOpen)}
-        aria-label="Toggle menu"
-      >
-        <span style={mobileOpen ? { transform: 'rotate(45deg) translate(5px, 5px)' } : {}} />
-        <span style={mobileOpen ? { opacity: 0 } : {}} />
-        <span style={mobileOpen ? { transform: 'rotate(-45deg) translate(5px, -5px)' } : {}} />
-      </button>
+      {mobileOpen && (
+        <div className="mobile-overlay" onClick={() => setMobileOpen(false)}>
+          <button
+            className="mobile-overlay-close"
+            onClick={() => setMobileOpen(false)}
+            aria-label="Close menu"
+          >
+            <span />
+            <span />
+          </button>
+          <ul onClick={(e) => e.stopPropagation()}>
+            {variant === 'founder' && (
+              <li>
+                <Link href="/" className="back-link" onClick={() => setMobileOpen(false)}>
+                  &larr; Foundation Home
+                </Link>
+              </li>
+            )}
 
-      <ul className={`nav-links ${mobileOpen ? 'open' : ''}`}>
-        {variant === 'founder' && (
-          <li>
-            <Link href="/" className="back-link" onClick={() => setMobileOpen(false)}>
-              &larr; Foundation Home
-            </Link>
-          </li>
-        )}
-
-        {hashItems.map((item) => (
-          <li key={item.label}>
-            <a
-              href={item.href}
-              onClick={(e) => {
-                e.preventDefault()
-                scrollTo(item.href.replace('#', ''))
-              }}
-            >
-              {item.label}
-            </a>
-          </li>
-        ))}
-      </ul>
+            {hashItems.map((item) => (
+              <li key={item.label}>
+                <a
+                  href={item.href}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    scrollTo(item.href.replace('#', ''))
+                  }}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </>
   )
 }

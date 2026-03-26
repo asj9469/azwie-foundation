@@ -154,6 +154,77 @@ h1, h2, h3, h4, h5 {
   border-radius: 2px;
 }
 
+.mobile-overlay {
+  display: flex;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #FAFAF5;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  z-index: 1500;
+  list-style: none;
+}
+
+.mobile-overlay ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding: 0;
+  margin: 0;
+}
+
+.mobile-overlay a {
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: var(--transition-smooth);
+}
+
+.mobile-overlay a:hover {
+  color: var(--green-deep);
+}
+
+.mobile-overlay-close {
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+}
+
+.mobile-overlay-close span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--green-deep);
+  border-radius: 2px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+}
+
+.mobile-overlay-close span:first-child {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.mobile-overlay-close span:last-child {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
 /* ===== HERO ===== */
 .hero {
   min-height: 100vh;
@@ -1998,33 +2069,12 @@ img.about-image {
   
   .nav-links {
     display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: #FAFAF5;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 2rem;
-    z-index: 1500;
-  }
-
-  .nav-links.open {
-    display: flex;
-  }
-
-  .nav-links a {
-    font-size: 1.2rem;
   }
 
   .mobile-toggle {
     display: block;
-    position: fixed;
-    top: 1rem;
-    right: 1.5rem;
-    z-index: 2000;
+    z-index: 1001;
+    position: relative;
   }
   
   section {
