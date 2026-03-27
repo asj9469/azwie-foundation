@@ -13,6 +13,26 @@ export default function ImageUploader({ onUpload, bucket = 'public-images' }) {
   const [dragOver, setDragOver] = useState(false)
   const inputRef = useRef(null)
 
+  const [showLibrary, setShowLibrary] = useState(false)
+  const [libraryImages, setLibraryImages] = useState([])
+  const [libraryLoading, setLibraryLoading] = useState(false)
+
+  async function openLibrary() {
+    setShowLibrary(true)
+    setLibraryLoading(true)
+    const { data } = await supabase
+      .from('images')
+      .select('*')
+      .order('created_at', { ascending: false })
+    setLibraryImages(data || [])
+    setLibraryLoading(false)
+  }
+
+  function pickImage(image) {
+    onUpload?.(image.public_url, image.storage_path)
+    setShowLibrary(false)
+  }
+
   async function uploadFile(file) {
     setError('')
 
@@ -90,7 +110,61 @@ export default function ImageUploader({ onUpload, bucket = 'public-images' }) {
           className="hidden"
         />
       </div>
+      <button
+        type="button"
+        onClick={openLibrary}
+        className="mt-2 text-sm text-green-700 hover:text-green-900 underline"
+      >
+        Or pick from library
+      </button>
+
       {error && <p className="text-red-600 text-sm mt-2">{error}</p>}
+
+      {showLibrary && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
+          onClick={() => setShowLibrary(false)}
+        >
+          <div
+            className="bg-white rounded-xl shadow-xl max-w-2xl w-full mx-4 max-h-[80vh] flex flex-col"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between px-5 py-4 border-b">
+              <h3 className="text-lg font-semibold text-gray-800">Image Library</h3>
+              <button
+                onClick={() => setShowLibrary(false)}
+                className="text-gray-400 hover:text-gray-600 text-xl leading-none"
+              >
+                &times;
+              </button>
+            </div>
+            <div className="p-5 overflow-y-auto">
+              {libraryLoading ? (
+                <p className="text-gray-500 text-center py-8">Loading images...</p>
+              ) : libraryImages.length === 0 ? (
+                <p className="text-gray-500 text-center py-8">No images in library yet.</p>
+              ) : (
+                <div className="grid grid-cols-3 sm:grid-cols-4 gap-3">
+                  {libraryImages.map((img) => (
+                    <button
+                      key={img.id}
+                      type="button"
+                      onClick={() => pickImage(img)}
+                      className="group relative aspect-square rounded-lg overflow-hidden border-2 border-transparent hover:border-green-500 transition-colors"
+                    >
+                      <img
+                        src={img.public_url}
+                        alt={img.alt_text || ''}
+                        className="w-full h-full object-cover"
+                      />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
