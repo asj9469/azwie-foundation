@@ -5,7 +5,7 @@ export default function FounderTeaserSection({ section }) {
   const content = section.static_content || {}
 
   return (
-    <section className={`${sectionBgWhite} ${sectionBase}`} id="founder">
+    <section className={`${sectionBgWhite} ${sectionBase}`} id={section.section_id}>
       <div className={sectionContainer}>
         <div className={`${sectionLabel} reveal`}>{section.label}</div>
         <div className={`${sectionTitle} reveal`}>{section.title || content.name || 'Dr. Jiyoung An'}</div>

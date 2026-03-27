@@ -13,7 +13,6 @@ export const sectionTitle = 'font-display text-[clamp(2.2rem,4vw,3.2rem)] font-n
 
 export const sectionTitleCenter = 'font-display text-[clamp(2.2rem,4vw,3.2rem)] font-normal text-green-deep leading-tight mb-4 flex items-baseline justify-center flex-wrap gap-2'
 
-export const sectionCount = 'font-body text-base font-semibold tracking-[0.05em] text-gold ml-auto'
 
 export const sectionDesc = 'text-[1.1rem] text-text-secondary max-w-[650px] leading-[1.8]'
 

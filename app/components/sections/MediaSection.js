@@ -15,10 +15,10 @@ export default function MediaSection({ section, mediaItems }) {
   const [selectedItem, setSelectedItem] = useState(null)
 
   return (
-    <section className={`${sectionBgWhite} ${sectionBase}`} id="media">
+    <section className={`${sectionBgWhite} ${sectionBase}`} id={section.section_id}>
       <div className={`${sectionContainer} reveal`}>
         <div className={`${sectionLabel} reveal`}>{section?.label}</div>
-        <div className={sectionTitle}>{section?.title || 'In the Spotlight'}</div>
+        <div className={sectionTitle}>{section?.title}</div>
       </div>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-6 max-w-[1100px] mx-auto">
         {(mediaItems || []).map((item, i) => {

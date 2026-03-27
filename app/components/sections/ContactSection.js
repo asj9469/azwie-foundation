@@ -4,10 +4,10 @@ export default function ContactSection({ section }) {
   const content = section.static_content || {}
 
   return (
-    <section className={`${sectionBgCream} ${sectionBase} text-center`} id="contact">
+    <section className={`${sectionBgCream} ${sectionBase} text-center`} id={section.section_id}>
       <div className={`${sectionContainer} text-center reveal`}>
         <div className={`${sectionLabel} text-center reveal`}>{section.label}</div>
-        <div className={`${sectionTitleCenter}`}>{section.title || 'Contact Us'}</div>
+        <div className={`${sectionTitleCenter}`}>{section.title}</div>
         <div className={`${sectionDesc} mx-auto`} dangerouslySetInnerHTML={{
           __html: content.description || "Interested in our work or looking to collaborate? We'd love to hear from you."
         }} />

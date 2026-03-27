@@ -101,6 +101,16 @@ export default function NavigationAdmin() {
     setConfirmDelete(null)
   }
 
+  async function handleReorder(newItems) {
+    const newData = { ...curData, items: newItems }
+    if (tab === 'main') { setMainItems(newItems); setMainData(newData) }
+    else { setFounderItems(newItems); setFounderData(newData) }
+    const { error } = await updateSectionData(supabase, curPage, 'navigation', newData)
+    if (error) { setMessage({ type: 'error', text: 'Failed to reorder.' }); return }
+    setMessage({ type: 'success', text: 'Order updated.' })
+    await revalidatePublicPages()
+  }
+
   const columns = [
     { key: 'label', label: 'Label' },
     { key: 'href', label: 'Href' },
@@ -157,7 +167,7 @@ export default function NavigationAdmin() {
         {loading ? (
           <p className="text-sm text-gray-500">Loading...</p>
         ) : (
-          <DataTable columns={columns} data={items} onEdit={startEdit} onDelete={handleDeleteClick} sortable />
+          <DataTable columns={columns} data={items} onEdit={startEdit} onDelete={handleDeleteClick} onReorder={handleReorder} />
         )}
       </div>
 

@@ -5,13 +5,13 @@ export default function PublicationsPreviewSection({ section, publications }) {
   const featured = (publications || []).filter((p) => p.is_featured)
 
   return (
-    <section className={`${sectionBgCream} ${sectionBase}`} id="research">
+    <section className={`${sectionBgCream} ${sectionBase}`} id={section.section_id}>
       <div className={`${sectionContainer} reveal`}>
         <div className={`${sectionLabel} reveal`}>{section.label}</div>
-        <div className={sectionTitle}>{section.title || 'Research & Publications'}</div>
+        <div className={sectionTitle}>{section.title}</div>
       </div>
       <div className={academicContent}>
-        <h3 className={`${subsectionTitle} reveal`}>{section.static_content?.affiliated_heading || 'Azwie Foundation Affiliated Publications'}</h3>
+        <h3 className={`${subsectionTitle} reveal`}>{section.static_content?.affiliated_heading}</h3>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(320px,1fr))] gap-6 mb-12">
           {featured.map((pub, i) => (
             <div key={pub.id || i} className="card-left-accent-green bg-white rounded-md p-7 shadow-card transition-all duration-smooth ease-smooth border border-[rgba(45,90,61,0.06)] flex flex-col hover:-translate-y-1 hover:shadow-medium hover:bg-[#FFFDF8] hover:border-gold-pale reveal" style={{ animationDelay: `${i * 0.1}s` }}>

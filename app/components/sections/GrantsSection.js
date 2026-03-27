@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { sectionBase, sectionBgCream, sectionContainer, sectionLabel, sectionTitle, sectionCount, academicContent, showMoreBtn } from './sectionClasses'
+import { sectionBase, sectionBgCream, sectionContainer, sectionLabel, sectionTitle, academicContent, showMoreBtn } from './sectionClasses'
 
 const MOBILE_LIMIT = 3
 const DESKTOP_LIMIT = 6
@@ -32,10 +32,10 @@ export default function GrantsSection({ section, grants }) {
   const shown = allGrants.slice(0, visible)
 
   return (
-    <section className={`${section.background === 'white' ? 'bg-white' : sectionBgCream} ${sectionBase}`} id="grants">
+    <section className={`${section.background === 'white' ? 'bg-white' : sectionBgCream} ${sectionBase}`} id={section.section_id}>
       <div className={`${sectionContainer} reveal`}>
-        <div className={sectionLabel}>{section.label || 'Research Funding'}</div>
-        <div className={sectionTitle}>{section.title || 'Research Grants'} <span className={sectionCount}>{allGrants.length}</span></div>
+        <div className={sectionLabel}>{section.label}</div>
+        <div className={sectionTitle}>{section.title}</div>
       </div>
       <div className={academicContent}>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-6 mt-8">

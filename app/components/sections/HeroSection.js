@@ -4,7 +4,7 @@ export default function HeroSection({ section }) {
   const content = section.static_content || {}
 
   return (
-    <section className="min-h-screen flex items-center justify-center relative overflow-hidden bg-gradient-to-br from-cream via-green-mist to-cream-dark hero-orb-top hero-orb-bottom" id="hero">
+    <section className="min-h-screen flex items-center justify-center relative overflow-hidden bg-gradient-to-br from-cream via-green-mist to-cream-dark hero-orb-top hero-orb-bottom" id={section.section_id}>
       <div className="text-center z-[2] p-8 max-w-[800px] relative">
         <div className="w-20 h-20 mx-auto mb-8 opacity-0 animate-fadeDown [animation-delay:0.3s]">
           <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">

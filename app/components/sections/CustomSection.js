@@ -21,7 +21,7 @@ export default function CustomSection({ section }) {
   }
 
   return (
-    <section className={`${sectionBgCream} ${sectionBase}`} id={section.slug}>
+    <section className={`${sectionBgCream} ${sectionBase}`} id={section.section_id}>
       <div className={`${sectionContainer} reveal`}>
         {section.label && <div className={sectionLabel}>{section.label}</div>}
         <div className={sectionTitle}>{section.title}</div>

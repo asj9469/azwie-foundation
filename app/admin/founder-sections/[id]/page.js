@@ -34,6 +34,28 @@ const displayNames = {
   global_experience: 'Global Experiences',
 }
 
+// Preferred display order for data keys
+const dataKeyOrder = [
+  'editorial_boards', 'committees', 'reviewer_journals',
+  'books', 'lectures',
+  'awards', 'fellowships',
+  'appointments', 'global_experience',
+  'items',
+]
+
+// Map data array keys to their heading keys in data
+const dataKeyToHeadingKey = {
+  editorial_boards: 'editorial_heading',
+  committees: 'committees_heading',
+  reviewer_journals: 'reviewer_heading',
+  books: 'books_heading',
+  lectures: 'lectures_heading',
+  fellowships: 'fellowships_heading',
+  awards: 'awards_heading',
+  appointments: 'appointments_heading',
+  global_experience: 'global_experience_heading',
+}
+
 const crudPageLinks = {
   awards: '/admin/awards',
   fellowships: '/admin/awards',
@@ -187,9 +209,17 @@ export default function EditFounderSectionPage() {
             <div className="mt-6 border-t pt-4">
               <h3 className="text-lg font-medium text-gray-900 mb-4">Section Data</h3>
               {Object.entries(section.data)
+                .sort(([a], [b]) => {
+                  const ai = dataKeyOrder.indexOf(a), bi = dataKeyOrder.indexOf(b)
+                  if (ai !== -1 && bi !== -1) return ai - bi
+                  if (ai !== -1) return -1
+                  if (bi !== -1) return 1
+                  return 0
+                })
                 .filter(([key]) => {
                   const ct = section.data?.content_type || section.slug
-                  const skip = ['content_type', 'label', 'subtitle', 'background', 'component_style', 'tiptap', 'html', 'image_url']
+                  const skip = ['content_type', 'label', 'subtitle', 'background', 'component_style', 'tiptap', 'html', 'image_url', 'section_id']
+                  Object.values(dataKeyToHeadingKey).forEach((hk) => skip.push(hk))
                   const rtFields = richTextFields[ct] || {}
                   Object.keys(rtFields).forEach((k) => skip.push(k, `${k}_tiptap`))
                   return !skip.includes(key)
@@ -197,22 +227,35 @@ export default function EditFounderSectionPage() {
                 .map(([key, value]) => {
                   const prettyLabel = displayNames[key] || key.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
 
-                  // CRUD-managed arrays → read-only summary with link
+                  // CRUD-managed arrays → editable heading + item count + link
                   const crudLink = key === 'items'
                     ? itemsCrudLinks[section.slug]
                     : crudPageLinks[key]
                   if (Array.isArray(value) && crudLink) {
+                    const headingKey = dataKeyToHeadingKey[key]
                     return (
-                      <div key={key} className="mb-3 p-3 bg-gray-50 border border-gray-200 rounded-lg flex items-center justify-between">
-                        <span className="text-sm text-gray-600">
-                          <span className="font-medium text-gray-800">{prettyLabel}</span> — {value.length} item{value.length !== 1 ? 's' : ''}
-                        </span>
-                        <Link
-                          href={crudLink}
-                          className="text-sm text-blue-600 hover:text-blue-800 font-medium"
-                        >
-                          Edit in {prettyLabel} page &rarr;
-                        </Link>
+                      <div key={key} className="mb-3 p-3 bg-gray-50 border border-gray-200 rounded-lg">
+                        {headingKey && (
+                          <div className="mb-2">
+                            <input
+                              className="w-full px-2 py-1 text-sm font-semibold text-gray-900 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-green-400"
+                              value={section.data?.[headingKey] || ''}
+                              placeholder={prettyLabel}
+                              onChange={(e) => handleDataChange(headingKey, e.target.value)}
+                            />
+                          </div>
+                        )}
+                        <div className="flex items-center justify-between">
+                          <span className="text-sm text-gray-500">
+                            {value.length} item{value.length !== 1 ? 's' : ''}
+                          </span>
+                          <Link
+                            href={crudLink}
+                            className="text-sm text-blue-600 hover:text-blue-800 font-medium"
+                          >
+                            Edit in {prettyLabel} page &rarr;
+                          </Link>
+                        </div>
                       </div>
                     )
                   }

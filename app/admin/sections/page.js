@@ -38,6 +38,29 @@ export default function SectionsPage() {
     setSaving(false)
   }
 
+  function getSectionId(section) {
+    const defaultIds = {
+      hero: 'hero', about: 'about', founder_teaser: 'founder', community: 'community',
+      publications_preview: 'research', media: 'media', contact: 'contact',
+      founder_hero: 'hero', education: 'education', appointments: 'appointments',
+      publications: 'publications', grants: 'grants', awards: 'awards',
+      books_lectures: 'lectures', professional_service: 'service',
+    }
+    const ct = section.data?.content_type || section.slug
+    return section.data?.section_id || defaultIds[ct] || section.slug
+  }
+
+  async function saveSectionId(section, newId) {
+    const cleaned = newId.toLowerCase().replace(/[^a-z0-9-]/g, '-').replace(/(^-|-$)/g, '')
+    if (!cleaned) return
+    const newData = { ...section.data, section_id: cleaned }
+    await supabase.from('website').update({ data: newData }).eq('id', section.id)
+    await revalidatePublicPages()
+    setSections((prev) =>
+      prev.map((s) => (s.id === section.id ? { ...s, data: newData } : s))
+    )
+  }
+
   async function toggleVisibility(section) {
     const newVal = !section.is_visible
     await supabase.from('website').update({ is_visible: newVal }).eq('id', section.id)
@@ -108,11 +131,23 @@ export default function SectionsPage() {
           onReorder={handleReorder}
           renderItem={(section) => (
             <div className="flex items-center justify-between w-full">
-              <div>
-                <span className="font-medium text-gray-900">{section.title || section.slug}</span>
-                <span className="ml-2 text-xs text-gray-400">{section.data?.content_type || section.slug}</span>
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="font-medium text-gray-900 truncate">{section.title || section.slug}</span>
+                <span className="text-xs text-gray-400 shrink-0">{section.data?.content_type || section.slug}</span>
+                <span className="text-gray-300 shrink-0">|</span>
+                <span className="text-xs text-gray-400 shrink-0">#</span>
+                <input
+                  className="text-xs text-green-700 bg-green-50 border border-green-200 rounded px-1.5 py-0.5 w-28 focus:outline-none focus:ring-1 focus:ring-green-400"
+                  defaultValue={getSectionId(section)}
+                  onClick={(e) => e.stopPropagation()}
+                  onKeyDown={(e) => { if (e.key === 'Enter') e.target.blur() }}
+                  onBlur={(e) => {
+                    const newVal = e.target.value.trim()
+                    if (newVal && newVal !== getSectionId(section)) saveSectionId(section, newVal)
+                  }}
+                />
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 shrink-0">
                 <button
                   onClick={(e) => { e.stopPropagation(); toggleVisibility(section) }}
                   className={`px-2 py-1 text-xs rounded ${section.is_visible ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'}`}

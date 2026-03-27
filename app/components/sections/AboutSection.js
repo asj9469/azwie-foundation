@@ -7,7 +7,7 @@ export default function AboutSection({ section, focusAreas }) {
   const areas = Array.isArray(focusAreas) ? focusAreas : []
 
   return (
-    <section className={`${sectionBgWhite} ${sectionBase}`} id="about">
+    <section className={`${sectionBgWhite} ${sectionBase}`} id={section.section_id}>
       <div className={sectionContainer}>
         <div className={`${sectionLabel} reveal`}>{section.label}</div>
         <div className={`${sectionTitle} reveal`} dangerouslySetInnerHTML={{

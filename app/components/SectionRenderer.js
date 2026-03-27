@@ -34,6 +34,24 @@ const componentMap = {
   custom: CustomSection,
 }
 
+const defaultSectionIds = {
+  hero: 'hero',
+  about: 'about',
+  founder_teaser: 'founder',
+  community: 'community',
+  publications_preview: 'research',
+  media: 'media',
+  contact: 'contact',
+  founder_hero: 'hero',
+  education: 'education',
+  appointments: 'appointments',
+  publications: 'publications',
+  grants: 'grants',
+  awards: 'awards',
+  books_lectures: 'lectures',
+  professional_service: 'service',
+}
+
 /**
  * Normalize a website row into the shape section components expect.
  *
@@ -44,15 +62,17 @@ const componentMap = {
  */
 function normalizeSection(section) {
   const d = section.data || {}
+  const contentType = d.content_type || section.slug
   return {
     ...section,
     label: d.label || '',
     subtitle: d.subtitle,
     description: d.description,
     background: d.background || 'default',
-    content_type: d.content_type || section.slug,
+    content_type: contentType,
     component_style: d.component_style || 'default',
     static_content: d,
+    section_id: d.section_id || defaultSectionIds[contentType] || section.slug,
   }
 }
 

@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { sectionBase, sectionBgCream, sectionContainer, sectionLabel, sectionTitle, sectionCount, academicContent, showMoreBtn, subsectionTitle } from './sectionClasses'
+import { sectionBase, sectionBgCream, sectionContainer, sectionLabel, sectionTitle, academicContent, showMoreBtn, serviceSubtitle } from './sectionClasses'
 
 const MOBILE_LIMIT = 3
 const DESKTOP_LIMIT = 6
@@ -38,12 +38,13 @@ export default function AwardsSection({ section, awards, fellowships }) {
   }
 
   return (
-    <section className={`${sectionBgCream} ${sectionBase}`} id="awards">
+    <section className={`${sectionBgCream} ${sectionBase}`} id={section.section_id}>
       <div className={`${sectionContainer} reveal`}>
-        <div className={sectionLabel}>{section.label || 'Recognition'}</div>
-        <div className={sectionTitle}>{section.title || 'Awards & Honors'} <span className={sectionCount}>{allAwards.length}</span></div>
+        <div className={sectionLabel}>{section.label}</div>
+        <div className={sectionTitle}>{section.title}</div>
       </div>
       <div className={academicContent}>
+        <h4 className={`${serviceSubtitle} reveal`}>{section.static_content?.awards_heading}</h4>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-4">
           {shownAwards.map((a, i) => (
             <div key={a.id || i} className="bg-white rounded-md py-5 px-6 shadow-card border border-[rgba(45,90,61,0.06)] border-l-4 border-l-gold transition-all duration-smooth ease-smooth hover:-translate-y-[3px] hover:shadow-medium hover:bg-[#FFFDF8] hover:border-gold-pale hover:border-l-gold reveal">
@@ -59,9 +60,9 @@ export default function AwardsSection({ section, awards, fellowships }) {
           </button>
         )}
 
-        <h3 className={`${subsectionTitle} reveal mt-12`}>
-          {section.static_content?.fellowships_heading || 'Fellowships & Scholarships'} <span className={sectionCount}>{allFellowships.length}</span>
-        </h3>
+        <h4 className={`${serviceSubtitle} reveal mt-8`}>
+          {section.static_content?.fellowships_heading}
+        </h4>
         <div className="flex flex-col gap-2.5">
           {shownFellowships.map((f, i) => (
             <div key={f.id || i} className="flex items-baseline gap-4 py-3 px-5 bg-white rounded-sm border border-[rgba(45,90,61,0.05)] transition-all duration-smooth ease-smooth hover:border-gold-pale hover:bg-[#FFFDF8] max-md:flex-col max-md:gap-1 reveal">

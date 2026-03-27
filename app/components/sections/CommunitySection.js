@@ -3,7 +3,7 @@ import { sectionBase, sectionBgWhite, sectionContainer, sectionLabel, sectionTit
 
 export default function CommunitySection({ section, categories }) {
   return (
-    <section className={`${sectionBgWhite} ${sectionBase}`} id="community">
+    <section className={`${sectionBgWhite} ${sectionBase}`} id={section.section_id}>
       <div className={`${sectionContainer} reveal`}>
         <div className={`${sectionLabel} reveal`}>{section.label}</div>
         <div className={sectionTitle}>{section.title}</div>

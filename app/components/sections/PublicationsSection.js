@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { sectionBase, sectionBgCream, sectionContainer, sectionLabel, sectionTitle, sectionCount, academicContent, showMoreBtn } from './sectionClasses'
+import { sectionBase, sectionBgCream, sectionContainer, sectionLabel, sectionTitle, academicContent, showMoreBtn } from './sectionClasses'
 
 const MOBILE_LIMIT = 3
 const DESKTOP_LIMIT = 6
@@ -31,10 +31,10 @@ export default function PublicationsSection({ section, publications }) {
   }
 
   return (
-    <section className={`${sectionBgCream} ${sectionBase}`} id="publications">
+    <section className={`${sectionBgCream} ${sectionBase}`} id={section.section_id}>
       <div className={`${sectionContainer} reveal`}>
-        <div className={sectionLabel}>{section.label || 'Research & Publications'}</div>
-        <div className={sectionTitle}>{section.title || 'Publications'} <span className={sectionCount}>{allPubs.length}</span></div>
+        <div className={sectionLabel}>{section.label}</div>
+        <div className={sectionTitle}>{section.title}</div>
       </div>
       <div className={academicContent}>
         <ul className="list-none grid gap-3">

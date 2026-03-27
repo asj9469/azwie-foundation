@@ -66,8 +66,8 @@ export default function MediaModal({ item, onClose }) {
           <div className="relative w-full overflow-hidden rounded-t-lg bg-gradient-to-br from-cream to-cream-dark">
             <div className="flex transition-transform duration-[600ms] ease-smooth" style={{ transform: `translateX(-${current * 100}%)` }}>
               {images.map((img, i) => (
-                <div key={i} className="min-w-full aspect-[16/10] flex items-center justify-center">
-                  <img src={img.image_url} alt={img.alt_text || item.title} className="w-full h-full object-cover" />
+                <div key={i} className="min-w-full flex items-center justify-center">
+                  <img src={img.image_url} alt={img.alt_text || item.title} className="w-full h-auto" />
                 </div>
               ))}
             </div>

@@ -2,10 +2,10 @@ import { sectionBase, sectionBgCream, sectionContainer, sectionLabel, sectionTit
 
 export default function EducationSection({ section, education }) {
   return (
-    <section className={`${sectionBgCream} ${sectionBase}`} id="education">
+    <section className={`${sectionBgCream} ${sectionBase}`} id={section.section_id}>
       <div className={`${sectionContainer} reveal`}>
-        <div className={sectionLabel}>{section.label || 'Education'}</div>
-        <div className={sectionTitle}>{section.title || 'Academic Background'}</div>
+        <div className={sectionLabel}>{section.label}</div>
+        <div className={sectionTitle}>{section.title}</div>
       </div>
       <div className="edu-timeline-line max-w-[700px] mx-auto reveal">
         {(education || []).map((edu) => (
