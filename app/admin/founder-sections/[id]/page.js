@@ -31,6 +31,7 @@ function getRichTextContent(key, data) {
 
 const displayNames = {
   reviewer_journals: 'Journal Reviewer',
+  global_experience: 'Global Experiences',
 }
 
 const crudPageLinks = {

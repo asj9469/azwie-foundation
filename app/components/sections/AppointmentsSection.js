@@ -26,7 +26,7 @@ export default function AppointmentsSection({ section, appointments, globalExper
           </div>
         </div>
         <div className="reveal">
-          <h3 className="font-display text-[1.3rem] text-green-deep mb-5">{section.static_content?.global_experience_heading || 'Global Experience'}</h3>
+          <h3 className="font-display text-[1.3rem] text-green-deep mb-5">{section.static_content?.global_experience_heading || 'Global Experiences'}</h3>
           <div className="flex flex-col gap-4">
             {(globalExperience || []).map((item) => (
               <div key={item.id} className="flex items-center gap-4 p-4 bg-white rounded-md border-l-[3px] border-l-green-light shadow-card transition-all duration-smooth ease-smooth hover:translate-x-1 hover:shadow-medium">
