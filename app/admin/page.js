@@ -11,7 +11,7 @@ const contentSections = [
   { key: 'community', label: 'Community', page: 'main', slug: 'community', dataKey: 'categories', href: '/admin/community', color: 'bg-teal-50 text-teal-700 border-teal-200' },
   { key: 'media', label: 'Media', page: 'main', slug: 'media', dataKey: 'items', href: '/admin/media', color: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
   { key: 'education', label: 'Education', page: 'founder', slug: 'education', dataKey: 'items', href: '/admin/education', color: 'bg-orange-50 text-orange-700 border-orange-200' },
-  { key: 'appointments', label: 'Appointments', page: 'founder', slug: 'appointments', dataKey: 'appointments', href: '/admin/appointments', color: 'bg-cyan-50 text-cyan-700 border-cyan-200' },
+  { key: 'appointments', label: 'Academic Appointments', page: 'founder', slug: 'appointments', dataKey: 'appointments', href: '/admin/appointments', color: 'bg-cyan-50 text-cyan-700 border-cyan-200' },
 ]
 
 export default async function AdminDashboard() {

@@ -1,17 +1,19 @@
+import { sectionBase, sectionBgCream, sectionContainer, sectionLabel, sectionTitle } from './sectionClasses'
+
 export default function EducationSection({ section, education }) {
   return (
-    <section className="education" id="education">
-      <div className="section-container reveal">
-        <div className="section-label">{section.label || 'Education'}</div>
-        <div className="section-title">{section.title || 'Academic Background'}</div>
+    <section className={`${sectionBgCream} ${sectionBase}`} id="education">
+      <div className={`${sectionContainer} reveal`}>
+        <div className={sectionLabel}>{section.label || 'Education'}</div>
+        <div className={sectionTitle}>{section.title || 'Academic Background'}</div>
       </div>
-      <div className="edu-timeline reveal">
+      <div className="edu-timeline-line max-w-[700px] mx-auto reveal">
         {(education || []).map((edu) => (
-          <div key={edu.id} className={`edu-item${edu.is_current ? ' edu-item--current' : ''}`}>
-            <div className="edu-degree">{edu.degree}</div>
-            <div className="edu-school">{edu.school}</div>
-            <div className="edu-year">{edu.year}</div>
-            {edu.note && <div className="edu-note">{edu.note}</div>}
+          <div key={edu.id} className={`edu-dot pb-8 ${edu.is_current ? 'edu-dot-current' : ''}`}>
+            <div className="font-semibold text-[0.95rem] text-text-primary">{edu.degree}</div>
+            <div className="font-display text-[1.1rem] text-green-deep font-medium">{edu.school}</div>
+            <div className="text-[0.8rem] text-text-muted mt-0.5">{edu.year}</div>
+            {edu.note && <div className="text-[0.8rem] text-text-secondary italic mt-1">{edu.note}</div>}
           </div>
         ))}
       </div>

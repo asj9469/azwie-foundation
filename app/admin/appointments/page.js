@@ -49,13 +49,13 @@ export default function AppointmentsAdmin() {
   const tabBar = (
     <div className="flex gap-2 mb-4">
       <button onClick={() => switchTab('appointments')} className={`px-4 py-2 rounded text-sm font-medium ${isAppt ? 'bg-[#2D5016] text-white' : 'border hover:bg-gray-50'}`}>
-        Appointments ({isAppt ? crud.items.length : (crud.sectionData?.appointments?.length || 0)})
+        Academic Appointments ({isAppt ? crud.items.length : (crud.sectionData?.appointments?.length || 0)})
       </button>
       <button onClick={() => switchTab('global')} className={`px-4 py-2 rounded text-sm font-medium ${!isAppt ? 'bg-[#2D5016] text-white' : 'border hover:bg-gray-50'}`}>
-        Global Experience ({!isAppt ? crud.items.length : (crud.sectionData?.global_experience?.length || 0)})
+        Global Experiences ({!isAppt ? crud.items.length : (crud.sectionData?.global_experience?.length || 0)})
       </button>
     </div>
   )
 
-  return <CrudPage title="Appointments & Global Experience" noun={noun} crud={crud} columns={columns} formFields={formFields} buildPayload={buildPayload} tabBar={tabBar} />
+  return <CrudPage title="Academic Appointments & Global Experiences" noun={noun} crud={crud} columns={columns} formFields={formFields} buildPayload={buildPayload} tabBar={tabBar} />
 }

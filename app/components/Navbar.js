@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import TreeIcon from './TreeIcon'
 
 const mainNavItems = [
   { label: 'About', href: '#about' },
@@ -59,21 +58,11 @@ export default function Navbar({ variant = 'main', navItems }) {
 
   return (
     <>
-      <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
-        {variant === 'main' ? (
-          <a href="#hero" className="nav-logo" onClick={(e) => { e.preventDefault(); scrollTo('hero') }}>
-            Azwie Foundation
-          </a>
-        ) : (
-          <Link href="/" className="nav-logo">
-            Azwie Foundation
-          </Link>
-        )}
-
-        <ul className="nav-links">
+      <nav className={`fixed top-0 left-0 right-0 z-[1000] px-12 py-4 flex items-center justify-center transition-all duration-smooth ease-smooth max-md:px-6 ${scrolled ? 'bg-[rgba(250,246,240,0.92)] backdrop-blur-[20px] shadow-[0_1px_20px_rgba(45,90,61,0.06)] py-[0.7rem]' : 'bg-transparent'}`}>
+<ul className="hidden md:flex gap-9 list-none items-center">
           {variant === 'founder' && (
             <li>
-              <Link href="/" className="back-link">
+              <Link href="/" className="!text-green-mid !font-semibold nav-link-underline no-underline text-[0.92rem] tracking-[0.04em] uppercase transition-colors duration-smooth ease-smooth hover:!text-green-deep">
                 &larr; Foundation Home
               </Link>
             </li>
@@ -83,6 +72,7 @@ export default function Navbar({ variant = 'main', navItems }) {
             <li key={item.label}>
               <a
                 href={item.href}
+                className="nav-link-underline no-underline text-text-secondary text-[0.92rem] font-medium tracking-[0.04em] uppercase transition-colors duration-smooth ease-smooth hover:text-green-deep"
                 onClick={(e) => {
                   e.preventDefault()
                   scrollTo(item.href.replace('#', ''))
@@ -95,30 +85,30 @@ export default function Navbar({ variant = 'main', navItems }) {
         </ul>
 
         <button
-          className="mobile-toggle"
+          className="hidden max-md:block md:hidden bg-none border-none cursor-pointer p-2 z-[1001] relative"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle menu"
         >
-          <span style={mobileOpen ? { transform: 'rotate(45deg) translate(5px, 5px)' } : {}} />
-          <span style={mobileOpen ? { opacity: 0 } : {}} />
-          <span style={mobileOpen ? { transform: 'rotate(-45deg) translate(5px, -5px)' } : {}} />
+          <span className={`block w-6 h-0.5 bg-green-deep my-[5px] rounded-sm transition-all duration-smooth ease-smooth ${mobileOpen ? 'rotate-45 translate-x-[5px] translate-y-[5px]' : ''}`} />
+          <span className={`block w-6 h-0.5 bg-green-deep my-[5px] rounded-sm transition-all duration-smooth ease-smooth ${mobileOpen ? 'opacity-0' : ''}`} />
+          <span className={`block w-6 h-0.5 bg-green-deep my-[5px] rounded-sm transition-all duration-smooth ease-smooth ${mobileOpen ? '-rotate-45 translate-x-[5px] -translate-y-[5px]' : ''}`} />
         </button>
       </nav>
 
       {mobileOpen && (
-        <div className="mobile-overlay" onClick={() => setMobileOpen(false)}>
+        <div className="flex fixed inset-0 bg-cream flex-col items-center justify-center gap-8 z-[1500] list-none" onClick={() => setMobileOpen(false)}>
           <button
-            className="mobile-overlay-close"
+            className="absolute top-4 right-6 bg-none border-none cursor-pointer w-7 h-7 p-0"
             onClick={() => setMobileOpen(false)}
             aria-label="Close menu"
           >
-            <span />
-            <span />
+            <span className="block w-6 h-0.5 bg-green-deep rounded-sm absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rotate-45" />
+            <span className="block w-6 h-0.5 bg-green-deep rounded-sm absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-45" />
           </button>
-          <ul onClick={(e) => e.stopPropagation()}>
+          <ul className="list-none flex flex-col items-center gap-8 p-0 m-0" onClick={(e) => e.stopPropagation()}>
             {variant === 'founder' && (
               <li>
-                <Link href="/" className="back-link" onClick={() => setMobileOpen(false)}>
+                <Link href="/" className="!text-green-mid !font-semibold no-underline text-[1.2rem] tracking-[0.04em] uppercase transition-colors duration-smooth ease-smooth hover:text-green-deep" onClick={() => setMobileOpen(false)}>
                   &larr; Foundation Home
                 </Link>
               </li>
@@ -128,6 +118,7 @@ export default function Navbar({ variant = 'main', navItems }) {
               <li key={item.label}>
                 <a
                   href={item.href}
+                  className="no-underline text-text-secondary text-[1.2rem] font-medium tracking-[0.04em] uppercase transition-colors duration-smooth ease-smooth hover:text-green-deep"
                   onClick={(e) => {
                     e.preventDefault()
                     scrollTo(item.href.replace('#', ''))

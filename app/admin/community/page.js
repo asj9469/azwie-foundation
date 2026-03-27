@@ -19,10 +19,12 @@ export default function CommunityAdmin() {
   const [slideForm, setSlideForm] = useState(null)
   const [editingSlide, setEditingSlide] = useState(null)
   const [deleteSlide, setDeleteSlide] = useState(null)
-  const [expandedCat, setExpandedCat] = useState(null)
+  const [activeSlideCat, setActiveSlideCat] = useState(null)
+  const [expandedCats, setExpandedCats] = useState(new Set())
   const [message, setMessage] = useState('')
-  const dragSrcSlide = useRef(null)
-  const [dragOverSlide, setDragOverSlide] = useState(null)
+  const dragSrc = useRef(null) // { catId, slideIndex }
+  const [dragOverSlide, setDragOverSlide] = useState(null) // { catId, slideIndex } or null
+  const [dragOverCat, setDragOverCat] = useState(null) // catId when hovering a category header
 
   useEffect(() => { load() }, [])
 
@@ -35,7 +37,7 @@ export default function CommunityAdmin() {
     setLoading(false)
   }
 
-  const emptyCategory = { key: '', icon: '', title: '', description: '' }
+  const emptyCategory = { key: '', title: '', description: '' }
   const emptySlide = { image_url: '', alt_text: '', placeholder: '' }
 
   async function saveCategories(newCategories) {
@@ -50,7 +52,7 @@ export default function CommunityAdmin() {
 
   async function handleSaveCategory() {
     setMessage('')
-    const payload = { key: form.key, icon: form.icon, title: form.title, description: form.description }
+    const payload = { key: form.key, title: form.title, description: form.description }
     let newCategories
     if (editing) {
       newCategories = updateItem(categories, editing, { ...payload, slides: categories.find((c) => c.id === editing)?.slides || [] })
@@ -72,7 +74,7 @@ export default function CommunityAdmin() {
   async function handleSaveSlide() {
     setMessage('')
     const payload = { image_url: slideForm.image_url || null, alt_text: slideForm.alt_text || null, placeholder: slideForm.placeholder || null }
-    const cat = categories.find((c) => c.id === expandedCat)
+    const cat = categories.find((c) => c.id === activeSlideCat)
     if (!cat) return
 
     let newSlides
@@ -81,42 +83,57 @@ export default function CommunityAdmin() {
     } else {
       newSlides = addItem(cat.slides || [], payload)
     }
-    const newCategories = updateItem(categories, expandedCat, { slides: newSlides })
+    const newCategories = updateItem(categories, activeSlideCat, { slides: newSlides })
     if (await saveCategories(newCategories)) {
       setSlideForm(null); setEditingSlide(null); setMessage('Saved!')
     }
   }
 
   async function handleDeleteSlide() {
-    const cat = categories.find((c) => c.id === expandedCat)
+    const cat = categories.find((c) => c.id === activeSlideCat)
     if (!cat) return
     const newSlides = removeItem(cat.slides || [], deleteSlide)
-    const newCategories = updateItem(categories, expandedCat, { slides: newSlides })
+    const newCategories = updateItem(categories, activeSlideCat, { slides: newSlides })
     if (await saveCategories(newCategories)) {
       setDeleteSlide(null)
     }
   }
 
-  async function handleBulkAddSlides(urls) {
-    const cat = categories.find((c) => c.id === expandedCat)
+  async function handleBulkAddSlides(urls, catId) {
+    const id = catId || activeSlideCat
+    const cat = categories.find((c) => c.id === id)
     if (!cat) return
     const newSlides = [...(cat.slides || [])]
     for (const url of urls) {
       newSlides.push({ id: crypto.randomUUID(), image_url: url, alt_text: '', placeholder: '' })
     }
-    const newCategories = updateItem(categories, expandedCat, { slides: newSlides })
+    const newCategories = updateItem(categories, id, { slides: newSlides })
     await saveCategories(newCategories)
     setMessage('Images added!')
   }
 
-  async function reorderSlides(catId, fromIndex, toIndex) {
-    const cat = categories.find((c) => c.id === catId)
-    if (!cat) return
-    const reordered = [...(cat.slides || [])]
-    const [moved] = reordered.splice(fromIndex, 1)
-    reordered.splice(toIndex, 0, moved)
-    const newCategories = updateItem(categories, catId, { slides: reordered })
-    await saveCategories(newCategories)
+  async function moveSlide(srcCatId, srcIndex, destCatId, destIndex) {
+    const srcCat = categories.find((c) => c.id === srcCatId)
+    if (!srcCat) return
+    const srcSlides = [...(srcCat.slides || [])]
+    const [moved] = srcSlides.splice(srcIndex, 1)
+
+    if (srcCatId === destCatId) {
+      // Reorder within same category
+      srcSlides.splice(destIndex, 0, moved)
+      const newCategories = updateItem(categories, srcCatId, { slides: srcSlides })
+      await saveCategories(newCategories)
+    } else {
+      // Move across categories
+      const destCat = categories.find((c) => c.id === destCatId)
+      if (!destCat) return
+      const destSlides = [...(destCat.slides || [])]
+      destSlides.splice(destIndex, 0, moved)
+      let newCategories = updateItem(categories, srcCatId, { slides: srcSlides })
+      newCategories = updateItem(newCategories, destCatId, { slides: destSlides })
+      await saveCategories(newCategories)
+      setMessage('Slide moved!')
+    }
   }
 
   if (loading) return <div className="p-8"><AdminHeader title="Community" />Loading...</div>
@@ -131,11 +148,9 @@ export default function CommunityAdmin() {
 
         {form && (
           <div className="mb-6 p-4 border rounded-lg bg-gray-50 space-y-3">
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 gap-3">
               <div><label className="block text-sm font-medium text-gray-700 mb-1">Key</label>
                 <input className="w-full px-3 py-2 border rounded" value={form.key} onChange={(e) => setForm({ ...form, key: e.target.value })} /></div>
-              <div><label className="block text-sm font-medium text-gray-700 mb-1">Icon (emoji)</label>
-                <input className="w-full px-3 py-2 border rounded" value={form.icon} onChange={(e) => setForm({ ...form, icon: e.target.value })} /></div>
               <div><label className="block text-sm font-medium text-gray-700 mb-1">Title</label>
                 <input className="w-full px-3 py-2 border rounded" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} /></div>
             </div>
@@ -151,28 +166,39 @@ export default function CommunityAdmin() {
         <div className="space-y-3">
           {categories.map((cat) => (
             <div key={cat.id} className="border rounded-lg">
-              <div className="flex items-center justify-between p-4 cursor-pointer hover:bg-gray-50" onClick={() => setExpandedCat(expandedCat === cat.id ? null : cat.id)}>
+              <div
+                className={`flex items-center justify-between p-4 cursor-pointer hover:bg-gray-50 transition-colors ${dragOverCat === cat.id ? 'bg-blue-50 border-b-2 border-blue-400' : ''}`}
+                onClick={() => setExpandedCats(prev => { const next = new Set(prev); if (next.has(cat.id)) next.delete(cat.id); else next.add(cat.id); return next })}
+                onDragOver={(e) => { e.preventDefault(); setDragOverCat(cat.id); setDragOverSlide(null) }}
+                onDragLeave={() => setDragOverCat(null)}
+                onDrop={(e) => {
+                  e.preventDefault(); e.stopPropagation(); setDragOverCat(null)
+                  if (dragSrc.current && dragSrc.current.catId !== cat.id) {
+                    moveSlide(dragSrc.current.catId, dragSrc.current.slideIndex, cat.id, (cat.slides || []).length)
+                  }
+                  dragSrc.current = null
+                }}
+              >
                 <div className="flex items-center gap-2">
-                  <span className="text-xl">{cat.icon}</span>
                   <span className="font-medium">{cat.title}</span>
                   <span className="text-xs text-gray-400">{cat.slides?.length || 0} slides</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <button onClick={(e) => { e.stopPropagation(); setForm({ ...cat }); setEditing(cat.id) }} className="text-blue-600 text-sm hover:underline">Edit</button>
                   <button onClick={(e) => { e.stopPropagation(); setDeleteTarget(cat.id) }} className="text-red-600 text-sm hover:underline">Delete</button>
-                  <span className="text-gray-400">{expandedCat === cat.id ? '▼' : '▶'}</span>
+                  <span className="text-gray-400">{expandedCats.has(cat.id) ? '▼' : '▶'}</span>
                 </div>
               </div>
 
-              {expandedCat === cat.id && (
+              {expandedCats.has(cat.id) && (
                 <div className="border-t p-4 bg-gray-50">
                   <div className="flex gap-2 mb-3">
-                    <button onClick={() => { setSlideForm({ ...emptySlide }); setEditingSlide(null) }} className="px-3 py-1.5 bg-blue-600 text-white text-sm rounded hover:bg-blue-700">+ Add Slide</button>
+                    <button onClick={() => { setActiveSlideCat(cat.id); setSlideForm({ ...emptySlide }); setEditingSlide(null) }} className="px-3 py-1.5 bg-blue-600 text-white text-sm rounded hover:bg-blue-700">+ Add Slide</button>
                   </div>
 
                   <div className="mb-4">
                     <label className="block text-xs font-medium text-gray-700 mb-1">Quick Add Images (drag &amp; drop or click)</label>
-                    <ImageUploader onUpload={(url) => handleBulkAddSlides([url])} />
+                    <ImageUploader onUpload={(url) => { setActiveSlideCat(cat.id); handleBulkAddSlides([url], cat.id) }} />
                   </div>
 
                   {slideForm && (
@@ -206,14 +232,14 @@ export default function CommunityAdmin() {
                       <div
                         key={slide.id}
                         className={`flex items-center justify-between py-2 px-2 border rounded cursor-grab transition-all ${
-                          dragOverSlide === idx ? 'border-green-500 bg-green-50' : 'border-gray-200 bg-white'
+                          dragOverSlide?.catId === cat.id && dragOverSlide?.slideIndex === idx ? 'border-green-500 bg-green-50' : 'border-gray-200 bg-white'
                         }`}
                         draggable
-                        onDragStart={() => { dragSrcSlide.current = idx }}
-                        onDragOver={(e) => { e.preventDefault(); setDragOverSlide(idx) }}
+                        onDragStart={() => { dragSrc.current = { catId: cat.id, slideIndex: idx } }}
+                        onDragOver={(e) => { e.preventDefault(); setDragOverSlide({ catId: cat.id, slideIndex: idx }); setDragOverCat(null) }}
                         onDragLeave={() => setDragOverSlide(null)}
-                        onDrop={(e) => { e.preventDefault(); setDragOverSlide(null); if (dragSrcSlide.current !== null && dragSrcSlide.current !== idx) { reorderSlides(cat.id, dragSrcSlide.current, idx) } dragSrcSlide.current = null }}
-                        onDragEnd={() => { dragSrcSlide.current = null; setDragOverSlide(null) }}
+                        onDrop={(e) => { e.preventDefault(); e.stopPropagation(); setDragOverSlide(null); setDragOverCat(null); if (dragSrc.current && !(dragSrc.current.catId === cat.id && dragSrc.current.slideIndex === idx)) { moveSlide(dragSrc.current.catId, dragSrc.current.slideIndex, cat.id, idx) } dragSrc.current = null }}
+                        onDragEnd={() => { dragSrc.current = null; setDragOverSlide(null); setDragOverCat(null) }}
                       >
                         <div className="flex items-center gap-3">
                           <span className="text-gray-400 text-xs select-none">⠿</span>
@@ -221,8 +247,8 @@ export default function CommunityAdmin() {
                           <span className="text-sm text-gray-600">{slide.placeholder || slide.alt_text || slide.image_url || 'Slide'}</span>
                         </div>
                         <div className="flex gap-2">
-                          <button onClick={() => { setSlideForm({ ...slide }); setEditingSlide(slide.id) }} className="text-blue-600 text-xs hover:underline">Edit</button>
-                          <button onClick={() => setDeleteSlide(slide.id)} className="text-red-600 text-xs hover:underline">Delete</button>
+                          <button onClick={() => { setActiveSlideCat(cat.id); setSlideForm({ ...slide }); setEditingSlide(slide.id) }} className="text-blue-600 text-xs hover:underline">Edit</button>
+                          <button onClick={() => { setActiveSlideCat(cat.id); setDeleteSlide(slide.id) }} className="text-red-600 text-xs hover:underline">Delete</button>
                         </div>
                       </div>
                     ))}

@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { sectionBase, sectionBgCream, sectionContainer, sectionLabel, sectionTitle, sectionCount, academicContent, showMoreBtn } from './sectionClasses'
 
 const MOBILE_LIMIT = 3
 const DESKTOP_LIMIT = 6
@@ -30,25 +31,25 @@ export default function PublicationsSection({ section, publications }) {
   }
 
   return (
-    <section className="academic" id="publications">
-      <div className="section-container reveal">
-        <div className="section-label">{section.label || 'Research & Publications'}</div>
-        <div className="section-title">{section.title || 'Publications'} <span className="section-count">{allPubs.length}</span></div>
+    <section className={`${sectionBgCream} ${sectionBase}`} id="publications">
+      <div className={`${sectionContainer} reveal`}>
+        <div className={sectionLabel}>{section.label || 'Research & Publications'}</div>
+        <div className={sectionTitle}>{section.title || 'Publications'} <span className={sectionCount}>{allPubs.length}</span></div>
       </div>
-      <div className="academic-content">
-        <ul className="pub-list">
+      <div className={academicContent}>
+        <ul className="list-none grid gap-3">
           {shown.map((pub, i) => (
-            <li key={pub.id || `${pub.year}-${i}`} className={`pub-list-item reveal${pub.is_azwie ? ' pub-list-item--azwie' : ''}`}>
-              <span className="pub-item-year">{pub.year}</span>
-              <span className="pub-item-authors">{pub.authors}</span>
-              <span className="pub-item-title">{pub.title}</span>
-              <span className="pub-item-journal">{pub.journal}</span>
-              {pub.is_azwie && <span className="azwie-badge">Azwie Foundation</span>}
+            <li key={pub.id || `${pub.year}-${i}`} className={`bg-white py-5 px-6 rounded-sm border border-[rgba(45,90,61,0.05)] transition-all duration-smooth ease-smooth text-[0.95rem] text-text-secondary leading-relaxed hover:border-gold-pale hover:bg-[#FFFDF8] hover:shadow-soft reveal ${pub.is_azwie ? 'bg-gradient-to-br from-[rgba(197,217,164,0.08)] to-[rgba(197,217,164,0.04)] border-l-[3px] border-l-green-light' : ''}`}>
+              <span className="text-[0.78rem] font-semibold text-gold tracking-[0.05em] mr-2">{pub.year}</span>
+              <span className="text-[0.88rem] text-text-secondary">{pub.authors}</span>
+              <span className="block font-display text-[1.05rem] font-semibold text-green-deep my-1 leading-snug">{pub.title}</span>
+              <span className="block text-[0.85rem] text-text-muted italic">{pub.journal}</span>
+              {pub.is_azwie && <span className="inline-block mt-2.5 px-3 py-1 bg-gold-pale text-brown text-[0.7rem] font-semibold tracking-[0.05em] rounded-sm">Azwie Foundation</span>}
             </li>
           ))}
         </ul>
         {visible < allPubs.length && (
-          <button className="show-more-btn" onClick={handleViewMore}>
+          <button className={showMoreBtn} onClick={handleViewMore}>
             View More
           </button>
         )}

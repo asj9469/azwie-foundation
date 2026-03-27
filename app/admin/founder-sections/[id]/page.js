@@ -12,6 +12,23 @@ import StringListEditor from '../../components/StringListEditor'
 import ObjectListEditor from '../../components/ObjectListEditor'
 import { revalidatePublicPages } from '../../actions'
 
+// Fields that should use RichTextEditor instead of plain text/StringListEditor
+const richTextFields = {
+  about: { paragraphs: 'Paragraphs' },
+  founder_teaser: { bio: 'Bio' },
+  founder_hero: { intro: 'Intro' },
+  contact: { description: 'Description' },
+}
+
+/** Load initial content for RichTextEditor, handling arrays and tiptap JSON */
+function getRichTextContent(key, data) {
+  if (!data) return ''
+  if (data[`${key}_tiptap`]) return data[`${key}_tiptap`]
+  const val = data[key]
+  if (Array.isArray(val)) return val.map((p) => `<p>${p}</p>`).join('')
+  return val || ''
+}
+
 const crudPageLinks = {
   awards: '/admin/awards',
   fellowships: '/admin/awards',
@@ -139,12 +156,39 @@ export default function EditFounderSectionPage() {
             </div>
           )}
 
+          {/* Rich text fields (bio, paragraphs, intro, description, etc.) */}
+          {richTextFields[section.data?.content_type || section.slug] && (
+            <div className="mt-6 border-t pt-4">
+              {Object.entries(richTextFields[section.data?.content_type || section.slug]).map(([key, label]) => (
+                <div key={key} className="mb-6">
+                  <h3 className="text-lg font-medium text-gray-900 mb-4">{label}</h3>
+                  <RichTextEditor
+                    content={getRichTextContent(key, section.data)}
+                    onChange={({ json, html }) => {
+                      setSection((prev) => ({
+                        ...prev,
+                        data: { ...(prev.data || {}), [key]: html, [`${key}_tiptap`]: json },
+                      }))
+                    }}
+                    placeholder={`Write ${label.toLowerCase()}...`}
+                  />
+                </div>
+              ))}
+            </div>
+          )}
+
           {/* Show editable data fields */}
           {section.data?.content_type !== 'custom' && section.data && typeof section.data === 'object' && (
             <div className="mt-6 border-t pt-4">
               <h3 className="text-lg font-medium text-gray-900 mb-4">Section Data</h3>
               {Object.entries(section.data)
-                .filter(([key]) => !['content_type', 'label', 'subtitle', 'background', 'component_style', 'tiptap', 'html', 'image_url'].includes(key))
+                .filter(([key]) => {
+                  const ct = section.data?.content_type || section.slug
+                  const skip = ['content_type', 'label', 'subtitle', 'background', 'component_style', 'tiptap', 'html', 'image_url']
+                  const rtFields = richTextFields[ct] || {}
+                  Object.keys(rtFields).forEach((k) => skip.push(k, `${k}_tiptap`))
+                  return !skip.includes(key)
+                })
                 .map(([key, value]) => {
                   const prettyLabel = key.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
 

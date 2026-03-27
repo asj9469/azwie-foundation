@@ -54,6 +54,7 @@ export default function RichTextEditor({ content, onChange, placeholder }) {
       Placeholder.configure({ placeholder: placeholder || 'Start writing...' }),
     ],
     content: content || '',
+    immediatelyRender: false,
     onUpdate: ({ editor }) => {
       onChange?.({ json: editor.getJSON(), html: editor.getHTML() })
     },

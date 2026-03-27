@@ -25,7 +25,7 @@ const navGroups = [
       { label: 'Books & Lectures', href: '/admin/books', icon: BooksIcon },
       { label: 'Service', href: '/admin/service', icon: ServiceIcon },
       { label: 'Education', href: '/admin/education', icon: EducationIcon },
-      { label: 'Appointments', href: '/admin/appointments', icon: AppointmentsIcon },
+      { label: 'Academic Appointments', href: '/admin/appointments', icon: AppointmentsIcon },
     ],
   },
   {
