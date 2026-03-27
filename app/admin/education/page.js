@@ -39,5 +39,5 @@ export default function EducationAdmin() {
     is_current: form.is_current,
   })
 
-  return <CrudPage title="Education" noun="Education" crud={crud} columns={columns} formFields={formFields} buildPayload={buildPayload} />
+  return <CrudPage title="Education" noun="Education" crud={crud} columns={columns} formFields={formFields} buildPayload={buildPayload} onReorder={crud.handleReorder} />
 }

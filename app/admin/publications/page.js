@@ -55,12 +55,12 @@ export default function PublicationsPage() {
 
   const buildPayload = (form) => ({
     year: form.year,
-    authors: form.authors.trim(),
-    title: form.title.trim(),
-    journal: form.journal.trim(),
-    doi: form.doi.trim(),
-    is_featured: form.is_featured,
-    is_azwie: form.is_azwie,
+    authors: (form.authors || '').trim(),
+    title: (form.title || '').trim(),
+    journal: (form.journal || '').trim(),
+    doi: (form.doi || '').trim() || null,
+    is_featured: !!form.is_featured,
+    is_azwie: !!form.is_azwie,
   })
 
   return <CrudPage title="Publications" noun="Publication" crud={crud} columns={columns} formFields={formFields} buildPayload={buildPayload} />
