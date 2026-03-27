@@ -4,9 +4,10 @@ import { useState } from 'react'
 import { useSectionCrud } from '../helpers/useSectionCrud'
 import CrudPage from '../components/CrudPage'
 import FormField from '../components/FormField'
+import ImageUploader from '../components/ImageUploader'
 
-const emptyAppt = { icon: '', name: '' }
-const emptyGlobal = { name: '', abbr: '' }
+const emptyAppt = { logo_url: '', name: '' }
+const emptyGlobal = { name: '', abbr: '', logo_url: '' }
 
 export default function AppointmentsAdmin() {
   const [tab, setTab] = useState('appointments')
@@ -16,28 +17,57 @@ export default function AppointmentsAdmin() {
 
   const columns = isAppt
     ? [
-        { key: 'icon', label: 'Icon' },
+        { key: 'logo_url', label: 'Logo', render: (v) => v ? <img src={v} alt="" className="w-8 h-8 object-contain rounded border bg-white p-0.5" /> : '—' },
         { key: 'name', label: 'Name' },
       ]
     : [
+        { key: 'logo_url', label: 'Logo', render: (v) => v ? <img src={v} alt="" className="w-8 h-8 object-contain rounded border bg-white p-0.5" /> : '—' },
         { key: 'abbr', label: 'Abbr' },
         { key: 'name', label: 'Name' },
       ]
 
-  const formFields = (form, setField) => (
-    <div className="grid grid-cols-1 gap-x-6 md:grid-cols-2">
-      <FormField
-        label={isAppt ? 'Icon (emoji)' : 'Abbreviation'}
-        name={isAppt ? 'icon' : 'abbr'}
-        value={isAppt ? form.icon : form.abbr}
-        onChange={setField}
-      />
-      <FormField label="Name" name="name" value={form.name} onChange={setField} />
-    </div>
-  )
+  const formFields = (form, setField) => {
+    if (!isAppt) {
+      return (
+        <>
+          <div className="grid grid-cols-1 gap-x-6 md:grid-cols-2">
+            <FormField label="Abbreviation" name="abbr" value={form.abbr} onChange={setField} />
+            <FormField label="Name" name="name" value={form.name} onChange={setField} />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Logo</label>
+            {form.logo_url ? (
+              <div className="flex items-center gap-4 mb-2">
+                <img src={form.logo_url} alt="Logo preview" className="w-12 h-12 object-contain rounded border bg-white p-1" />
+                <button type="button" onClick={() => setField({ target: { name: 'logo_url', value: '' } })} className="text-sm text-red-600 hover:text-red-800">Remove</button>
+              </div>
+            ) : (
+              <ImageUploader onUpload={(url) => setField({ target: { name: 'logo_url', value: url } })} />
+            )}
+          </div>
+        </>
+      )
+    }
+    return (
+      <>
+        <FormField label="Name" name="name" value={form.name} onChange={setField} />
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-1">Logo</label>
+          {form.logo_url ? (
+            <div className="flex items-center gap-4 mb-2">
+              <img src={form.logo_url} alt="Logo preview" className="w-12 h-12 object-contain rounded border bg-white p-1" />
+              <button type="button" onClick={() => setField({ target: { name: 'logo_url', value: '' } })} className="text-sm text-red-600 hover:text-red-800">Remove</button>
+            </div>
+          ) : (
+            <ImageUploader onUpload={(url) => setField({ target: { name: 'logo_url', value: url } })} />
+          )}
+        </div>
+      </>
+    )
+  }
 
   const buildPayload = (form) =>
-    isAppt ? { icon: form.icon, name: form.name } : { name: form.name, abbr: form.abbr }
+    isAppt ? { logo_url: form.logo_url || null, name: form.name } : { name: form.name, abbr: form.abbr, logo_url: form.logo_url || null }
 
   const noun = isAppt ? 'Appointment' : 'Experience'
 

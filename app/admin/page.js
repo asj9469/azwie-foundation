@@ -6,8 +6,8 @@ const contentSections = [
   { key: 'publications', label: 'Publications', page: 'founder', slug: 'publications', dataKey: 'items', href: '/admin/publications', color: 'bg-blue-50 text-blue-700 border-blue-200' },
   { key: 'grants', label: 'Grants', page: 'founder', slug: 'grants', dataKey: 'items', href: '/admin/grants', color: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
   { key: 'awards', label: 'Awards', page: 'founder', slug: 'awards', dataKey: 'awards', href: '/admin/awards', color: 'bg-amber-50 text-amber-700 border-amber-200' },
-  { key: 'books', label: 'Books & Lectures', page: 'founder', slug: 'lectures', dataKey: 'books', href: '/admin/books', color: 'bg-purple-50 text-purple-700 border-purple-200' },
-  { key: 'service', label: 'Service', page: 'founder', slug: 'service', dataKey: 'editorial_boards', href: '/admin/service', color: 'bg-rose-50 text-rose-700 border-rose-200' },
+  { key: 'books', label: 'Books & Invited Lectures', page: 'founder', slug: 'lectures', dataKey: 'books', href: '/admin/books', color: 'bg-purple-50 text-purple-700 border-purple-200' },
+  { key: 'service', label: 'Professional Service', page: 'founder', slug: 'service', dataKey: 'editorial_boards', href: '/admin/service', color: 'bg-rose-50 text-rose-700 border-rose-200' },
   { key: 'community', label: 'Community', page: 'main', slug: 'community', dataKey: 'categories', href: '/admin/community', color: 'bg-teal-50 text-teal-700 border-teal-200' },
   { key: 'media', label: 'Media', page: 'main', slug: 'media', dataKey: 'items', href: '/admin/media', color: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
   { key: 'education', label: 'Education', page: 'founder', slug: 'education', dataKey: 'items', href: '/admin/education', color: 'bg-orange-50 text-orange-700 border-orange-200' },
@@ -60,6 +60,7 @@ export default async function AdminDashboard() {
               <Link
                 key={section.key}
                 href={section.href}
+                prefetch={false}
                 className="group bg-white rounded-xl border border-gray-200 p-5 hover:shadow-md hover:border-gray-300 transition-all"
               >
                 <div className="flex items-center justify-between mb-3">
@@ -88,6 +89,7 @@ export default async function AdminDashboard() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <Link
             href="/admin/sections"
+            prefetch={false}
             className="group flex items-center gap-4 bg-white rounded-xl border border-gray-200 p-5 hover:shadow-md hover:border-gray-300 transition-all"
           >
             <div className="p-3 rounded-lg bg-gray-100 group-hover:bg-[#2D5016]/10 transition-colors">
@@ -103,6 +105,7 @@ export default async function AdminDashboard() {
 
           <Link
             href="/admin/images"
+            prefetch={false}
             className="group flex items-center gap-4 bg-white rounded-xl border border-gray-200 p-5 hover:shadow-md hover:border-gray-300 transition-all"
           >
             <div className="p-3 rounded-lg bg-gray-100 group-hover:bg-[#2D5016]/10 transition-colors">
@@ -118,6 +121,7 @@ export default async function AdminDashboard() {
 
           <Link
             href="/admin/navigation"
+            prefetch={false}
             className="group flex items-center gap-4 bg-white rounded-xl border border-gray-200 p-5 hover:shadow-md hover:border-gray-300 transition-all"
           >
             <div className="p-3 rounded-lg bg-gray-100 group-hover:bg-[#2D5016]/10 transition-colors">

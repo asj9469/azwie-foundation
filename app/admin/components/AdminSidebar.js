@@ -22,8 +22,8 @@ const navGroups = [
       { label: 'Publications', href: '/admin/publications', icon: PublicationsIcon },
       { label: 'Grants', href: '/admin/grants', icon: GrantsIcon },
       { label: 'Awards', href: '/admin/awards', icon: AwardsIcon },
-      { label: 'Books & Lectures', href: '/admin/books', icon: BooksIcon },
-      { label: 'Service', href: '/admin/service', icon: ServiceIcon },
+      { label: 'Books & Invited Lectures', href: '/admin/books', icon: BooksIcon },
+      { label: 'Professional Service', href: '/admin/service', icon: ServiceIcon },
       { label: 'Education', href: '/admin/education', icon: EducationIcon },
       { label: 'Academic Appointments', href: '/admin/appointments', icon: AppointmentsIcon },
     ],
@@ -127,6 +127,7 @@ export default function AdminSidebar({ userEmail }) {
                     <Link
                       key={item.href}
                       href={item.href}
+                      prefetch={false}
                       onClick={() => setMobileOpen(false)}
                       className={`
                         flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors

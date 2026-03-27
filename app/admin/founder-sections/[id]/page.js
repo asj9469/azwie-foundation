@@ -29,6 +29,10 @@ function getRichTextContent(key, data) {
   return val || ''
 }
 
+const displayNames = {
+  reviewer_journals: 'Journal Reviewer',
+}
+
 const crudPageLinks = {
   awards: '/admin/awards',
   fellowships: '/admin/awards',
@@ -190,7 +194,7 @@ export default function EditFounderSectionPage() {
                   return !skip.includes(key)
                 })
                 .map(([key, value]) => {
-                  const prettyLabel = key.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+                  const prettyLabel = displayNames[key] || key.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
 
                   // CRUD-managed arrays → read-only summary with link
                   const crudLink = key === 'items'

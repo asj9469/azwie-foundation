@@ -2,7 +2,6 @@
 
 import AdminHeader from './AdminHeader'
 import DataTable from './DataTable'
-import SortableList from './SortableList'
 import ConfirmDialog from './ConfirmDialog'
 
 /**
@@ -27,7 +26,6 @@ export default function CrudPage({
   buildPayload,
   sortable = true,
   tabBar,
-  onReorder,
 }) {
   const {
     items,
@@ -43,6 +41,7 @@ export default function CrudPage({
     handleSave,
     handleDeleteClick,
     handleDeleteConfirm,
+    handleReorder,
   } = crud
 
   async function onSubmit(e) {
@@ -122,39 +121,9 @@ export default function CrudPage({
           </form>
         )}
 
-        {/* Table / Sortable List */}
+        {/* Table */}
         {loading ? (
           <p className="text-sm text-gray-500">Loading...</p>
-        ) : onReorder ? (
-          <SortableList
-            items={items}
-            onReorder={onReorder}
-            renderItem={(item) => (
-              <div className="flex items-center justify-between gap-4">
-                <div className="flex flex-1 items-center gap-4 min-w-0">
-                  {columns.map((col) => (
-                    <span key={col.key} className="text-sm text-gray-700 truncate">
-                      {col.render ? col.render(item[col.key], item) : item[col.key]}
-                    </span>
-                  ))}
-                </div>
-                <div className="inline-flex gap-2 flex-shrink-0">
-                  <button
-                    onClick={() => startEdit(item)}
-                    className="rounded bg-blue-50 px-3 py-1 text-xs font-medium text-blue-600 transition-colors hover:bg-blue-100"
-                  >
-                    Edit
-                  </button>
-                  <button
-                    onClick={() => handleDeleteClick(item)}
-                    className="rounded bg-red-50 px-3 py-1 text-xs font-medium text-red-600 transition-colors hover:bg-red-100"
-                  >
-                    Delete
-                  </button>
-                </div>
-              </div>
-            )}
-          />
         ) : (
           <DataTable
             columns={columns}
@@ -162,6 +131,7 @@ export default function CrudPage({
             onEdit={startEdit}
             onDelete={handleDeleteClick}
             sortable={sortable}
+            onReorder={handleReorder}
           />
         )}
       </div>

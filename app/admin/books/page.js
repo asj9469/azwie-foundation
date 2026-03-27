@@ -120,10 +120,10 @@ export default function BooksAdmin() {
         Books ({isBooks ? crud.items.length : (crud.sectionData?.books?.length || 0)})
       </button>
       <button onClick={() => switchTab('lectures')} className={`px-4 py-2 rounded text-sm font-medium ${!isBooks ? 'bg-[#2D5016] text-white' : 'border hover:bg-gray-50'}`}>
-        Lectures ({!isBooks ? crud.items.length : (crud.sectionData?.lectures?.length || 0)})
+        Invited Lectures ({!isBooks ? crud.items.length : (crud.sectionData?.lectures?.length || 0)})
       </button>
     </div>
   )
 
-  return <CrudPage title="Books & Lectures" noun={noun} crud={crud} columns={columns} formFields={formFields} buildPayload={buildPayload} tabBar={tabBar} />
+  return <CrudPage title="Books & Invited Lectures" noun={noun} crud={crud} columns={columns} formFields={formFields} buildPayload={buildPayload} tabBar={tabBar} />
 }

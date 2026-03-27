@@ -1,10 +1,12 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useRef } from 'react';
 
-export default function DataTable({ columns = [], data = [], onEdit, onDelete, sortable = false }) {
+export default function DataTable({ columns = [], data = [], onEdit, onDelete, sortable = false, onReorder }) {
   const [sortKey, setSortKey] = useState(null);
   const [sortDirection, setSortDirection] = useState('asc');
+  const dragSrc = useRef(null);
+  const [dragOverIndex, setDragOverIndex] = useState(null);
 
   const handleSort = (key) => {
     if (!sortable) return;
@@ -29,24 +31,41 @@ export default function DataTable({ columns = [], data = [], onEdit, onDelete, s
     });
   }, [data, sortKey, sortDirection, sortable]);
 
+  function handleDrop(e, destIndex) {
+    e.preventDefault();
+    setDragOverIndex(null);
+    const srcIndex = dragSrc.current;
+    if (srcIndex === null || srcIndex === destIndex) { dragSrc.current = null; return; }
+    const newItems = [...data];
+    const [moved] = newItems.splice(srcIndex, 1);
+    newItems.splice(destIndex, 0, moved);
+    onReorder(newItems);
+    dragSrc.current = null;
+  }
+
   if (!columns.length) return null;
+
+  const displayData = onReorder ? data : sortedData;
 
   return (
     <div className="w-full overflow-x-auto rounded-lg border border-gray-200 bg-white shadow-sm">
       <table className="min-w-full divide-y divide-gray-200">
         <thead className="bg-gray-50">
           <tr>
+            {onReorder && (
+              <th className="w-10 px-2 py-3" />
+            )}
             {columns.map((col) => (
               <th
                 key={col.key}
-                onClick={() => handleSort(col.key)}
+                onClick={() => !onReorder && handleSort(col.key)}
                 className={`px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-gray-600 ${
-                  sortable ? 'cursor-pointer select-none hover:bg-gray-100' : ''
+                  sortable && !onReorder ? 'cursor-pointer select-none hover:bg-gray-100' : ''
                 }`}
               >
                 <span className="inline-flex items-center gap-1">
                   {col.label}
-                  {sortable && sortKey === col.key && (
+                  {sortable && !onReorder && sortKey === col.key && (
                     <span className="text-gray-400">
                       {sortDirection === 'asc' ? '\u25B2' : '\u25BC'}
                     </span>
@@ -62,21 +81,32 @@ export default function DataTable({ columns = [], data = [], onEdit, onDelete, s
           </tr>
         </thead>
         <tbody className="divide-y divide-gray-100">
-          {sortedData.length === 0 ? (
+          {displayData.length === 0 ? (
             <tr>
               <td
-                colSpan={columns.length + (onEdit || onDelete ? 1 : 0)}
+                colSpan={columns.length + (onEdit || onDelete ? 1 : 0) + (onReorder ? 1 : 0)}
                 className="px-4 py-12 text-center text-sm text-gray-400"
               >
                 No data available.
               </td>
             </tr>
           ) : (
-            sortedData.map((row, rowIndex) => (
+            displayData.map((row, rowIndex) => (
               <tr
                 key={row.id ?? rowIndex}
-                className="transition-colors hover:bg-gray-50"
+                className={`transition-colors hover:bg-gray-50 ${
+                  onReorder ? 'cursor-grab active:cursor-grabbing' : ''
+                } ${dragOverIndex === rowIndex ? 'bg-green-50 border-t-2 border-green-400' : ''}`}
+                draggable={!!onReorder}
+                onDragStart={() => { dragSrc.current = rowIndex; }}
+                onDragOver={(e) => { if (onReorder) { e.preventDefault(); setDragOverIndex(rowIndex); } }}
+                onDragLeave={() => setDragOverIndex(null)}
+                onDrop={(e) => onReorder && handleDrop(e, rowIndex)}
+                onDragEnd={() => { dragSrc.current = null; setDragOverIndex(null); }}
               >
+                {onReorder && (
+                  <td className="w-10 px-2 py-3 text-center text-gray-400 select-none">⠿</td>
+                )}
                 {columns.map((col) => (
                   <td key={col.key} className="whitespace-nowrap px-4 py-3 text-sm text-gray-700">
                     {col.render ? col.render(row[col.key], row) : row[col.key]}

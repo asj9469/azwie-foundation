@@ -6,9 +6,9 @@ import CrudPage from '../components/CrudPage'
 import FormField from '../components/FormField'
 
 const tabConfig = {
-  editorial: { dataKey: 'editorial_boards', label: 'Editorial Board', empty: { journal: '', period: '' } },
-  reviewers: { dataKey: 'reviewer_journals', label: 'Reviewer Journal', empty: { name: '' } },
-  committees: { dataKey: 'committees', label: 'Committee', empty: { year: '', title: '', org: '' } },
+  editorial: { dataKey: 'editorial_boards', label: 'Editorial Board', tabLabel: 'Editorial Boards', empty: { journal: '', period: '' } },
+  committees: { dataKey: 'committees', label: 'Committee', tabLabel: 'Committees', empty: { year: '', title: '', org: '' } },
+  reviewers: { dataKey: 'reviewer_journals', label: 'Journal Reviewer', tabLabel: 'Journal Reviewer', empty: { name: '' } },
 }
 
 export default function ServiceAdmin() {
@@ -75,7 +75,7 @@ export default function ServiceAdmin() {
           onClick={() => switchTab(key)}
           className={`px-4 py-2 rounded text-sm font-medium ${tab === key ? 'bg-[#2D5016] text-white' : 'border hover:bg-gray-50'}`}
         >
-          {c.label}s ({tab === key ? crud.items.length : (crud.sectionData?.[c.dataKey]?.length || 0)})
+          {c.tabLabel} ({tab === key ? crud.items.length : (crud.sectionData?.[c.dataKey]?.length || 0)})
         </button>
       ))}
     </div>
