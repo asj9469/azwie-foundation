@@ -11,9 +11,7 @@ function getImages(item) {
 export default function MediaModal({ item, onClose }) {
   const closeRef = useRef(null)
   const images = getImages(item)
-  const [current, setCurrent] = useState(0)
-  const timerRef = useRef(null)
-
+  const [current, setCurrent] = useState(images.length > 1 ? 1 : 0)
   const next = useCallback(() => {
     setCurrent(c => (c + 1) % images.length)
   }, [images.length])
@@ -40,37 +38,22 @@ export default function MediaModal({ item, onClose }) {
     }
   }, [onClose, images.length, next, prev])
 
-  useEffect(() => {
-    if (images.length > 1) {
-      timerRef.current = setInterval(next, 5000)
-      return () => clearInterval(timerRef.current)
-    }
-  }, [images.length, next])
-
-  const handleManual = (fn) => {
-    clearInterval(timerRef.current)
-    fn()
-    if (images.length > 1) {
-      timerRef.current = setInterval(next, 5000)
-    }
-  }
-
   if (!item) return null
 
   return (
-    <div className="fixed inset-0 z-[2000] bg-black/60 backdrop-blur-sm flex items-center justify-center p-8 animate-fadeIn" onClick={onClose} role="dialog" aria-modal="true" aria-label={item.title}>
-      <div className="bg-white rounded-lg max-w-[560px] w-full max-h-[90vh] overflow-y-auto shadow-[0_20px_60px_rgba(0,0,0,0.25)] relative animate-slideUp" onClick={(e) => e.stopPropagation()}>
+    <div data-lenis-prevent className="fixed inset-0 z-[2000] bg-black/60 backdrop-blur-sm overflow-y-auto animate-fadeIn" onClick={onClose} role="dialog" aria-modal="true" aria-label={item.title}>
+      <div className="flex items-center justify-center min-h-full p-8">
+      <div className="bg-white rounded-lg max-w-[560px] w-full shadow-[0_20px_60px_rgba(0,0,0,0.25)] relative animate-slideUp" onClick={(e) => e.stopPropagation()}>
         <button ref={closeRef} className="absolute top-3 right-3 w-9 h-9 rounded-full border-none bg-black/35 text-white text-[1.4rem] cursor-pointer flex items-center justify-center transition-all duration-smooth ease-smooth z-10 hover:bg-black/55" onClick={onClose} aria-label="Close">&times;</button>
 
         {images.length > 0 && (
           <div className="relative w-full overflow-hidden rounded-t-lg bg-gradient-to-br from-cream to-cream-dark">
-            <div className="flex transition-transform duration-[600ms] ease-smooth" style={{ transform: `translateX(-${current * 100}%)` }}>
-              {images.map((img, i) => (
-                <div key={i} className="min-w-full flex items-center justify-center">
-                  <img src={img.image_url} alt={img.alt_text || item.title} className="w-full h-auto" />
-                </div>
-              ))}
-            </div>
+            <img
+              key={current}
+              src={images[current].image_url}
+              alt={images[current].alt_text || item.title}
+              className="w-full h-auto block animate-fadeIn"
+            />
             {images.length > 1 && (
               <>
                 <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-[5]">
@@ -78,14 +61,14 @@ export default function MediaModal({ item, onClose }) {
                     <button
                       key={i}
                       className={`h-2 rounded-full border-none cursor-pointer transition-all duration-smooth ease-smooth p-0 ${i === current ? 'bg-white w-5 rounded' : 'bg-white/50 w-2'}`}
-                      onClick={() => handleManual(() => setCurrent(i))}
+                      onClick={() => setCurrent(i)}
                       aria-label={`Go to image ${i + 1}`}
                     />
                   ))}
                 </div>
                 <div className="absolute top-1/2 left-0 right-0 -translate-y-1/2 flex justify-between px-2.5 pointer-events-none z-[5]">
-                  <button className="w-9 h-9 rounded-full border-none bg-white/85 text-green-deep cursor-pointer flex items-center justify-center text-[1.1rem] transition-all duration-smooth ease-smooth backdrop-blur-sm pointer-events-auto hover:bg-white hover:scale-110" onClick={() => handleManual(prev)} aria-label="Previous">&lsaquo;</button>
-                  <button className="w-9 h-9 rounded-full border-none bg-white/85 text-green-deep cursor-pointer flex items-center justify-center text-[1.1rem] transition-all duration-smooth ease-smooth backdrop-blur-sm pointer-events-auto hover:bg-white hover:scale-110" onClick={() => handleManual(next)} aria-label="Next">&rsaquo;</button>
+                  <button className="w-10 h-10 rounded-full border-none bg-black/50 text-white cursor-pointer flex items-center justify-center text-[1.4rem] font-bold transition-all duration-smooth ease-smooth backdrop-blur-sm pointer-events-auto hover:bg-black/70 hover:scale-110 shadow-lg" onClick={prev} aria-label="Previous">&lsaquo;</button>
+                  <button className="w-10 h-10 rounded-full border-none bg-black/50 text-white cursor-pointer flex items-center justify-center text-[1.4rem] font-bold transition-all duration-smooth ease-smooth backdrop-blur-sm pointer-events-auto hover:bg-black/70 hover:scale-110 shadow-lg" onClick={next} aria-label="Next">&rsaquo;</button>
                 </div>
               </>
             )}
@@ -102,6 +85,7 @@ export default function MediaModal({ item, onClose }) {
             </a>
           )}
         </div>
+      </div>
       </div>
     </div>
   )

@@ -7,7 +7,9 @@ export default function ClientAnimations({ children }) {
   const lenisRef = useRef(null)
 
   useEffect(() => {
-    const lenis = new Lenis()
+    const lenis = new Lenis({
+      prevent: (node) => node.closest('[data-lenis-prevent]'),
+    })
     lenisRef.current = lenis
     window.lenis = lenis
 
