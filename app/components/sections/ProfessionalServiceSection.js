@@ -32,7 +32,7 @@ export default function ProfessionalServiceSection({ section, editorialBoards, r
         <h4 className={`${serviceSubtitle} reveal`}>{section.static_content?.reviewer_heading}</h4>
         <div className="flex flex-wrap gap-2.5 reveal">
           {(reviewerJournals || []).map((j, i) => (
-            <span key={j.id || i} className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-[0.85rem] font-medium bg-green-mist text-green-deep border border-green-pale transition-all duration-smooth ease-smooth hover:bg-green-mid hover:text-white hover:border-green-mid">
+            <span key={j.id || i} className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-md text-[0.85rem] font-medium bg-green-mist text-green-deep border border-green-pale">
               <span className="w-1.5 h-1.5 bg-green-light rounded-full" />
               {j.name}
             </span>
