@@ -91,7 +91,7 @@ export default function CustomSection({ section }) {
       </div>
       {processedHtml && (
         <div className={academicContent}>
-          <div className="reveal [&_p]:text-text-secondary [&_p]:leading-[1.8] [&_p]:mb-4 [&_h2]:font-display [&_h2]:text-green-deep [&_h2]:text-2xl [&_h2]:mb-4 [&_h3]:font-display [&_h3]:text-green-deep [&_h3]:text-xl [&_h3]:mb-3 [&_a]:text-green-mid [&_a]:underline [&_a.icon-link-linkedin]:text-[#0077B5] [&_a.icon-link-portfolio]:text-green-deep [&_a.icon-link-website]:text-green-deep [&_a.icon-link-email]:text-green-deep [&_a]:transition-colors [&_a:hover]:text-green-deep [&_a.icon-link-linkedin:hover]:text-[#005885] [&_img]:rounded-md [&_img]:my-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6" dangerouslySetInnerHTML={{ __html: processedHtml }} />
+          <div className="reveal [&_p]:text-text-secondary [&_p]:leading-[1.8] [&_p]:mb-4 [&_h2]:font-display [&_h2]:text-green-deep [&_h2]:text-2xl [&_h2]:mb-4 [&_h3]:font-display [&_h3]:text-green-deep [&_h3]:text-xl [&_h3]:mb-3 [&_a]:text-[#5B9BD5] [&_a]:underline [&_a.icon-link-linkedin]:text-[#0077B5] [&_a.icon-link-portfolio]:text-green-deep [&_a.icon-link-website]:text-green-deep [&_a.icon-link-email]:text-green-deep [&_a]:transition-colors [&_a:hover]:text-[#3D7AB8] [&_a.icon-link-linkedin:hover]:text-[#005885] [&_img]:rounded-md [&_img]:my-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6" dangerouslySetInnerHTML={{ __html: processedHtml }} />
         </div>
       )}
     </section>

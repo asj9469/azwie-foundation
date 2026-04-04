@@ -33,32 +33,6 @@ function MenuBar({ editor }) {
   const btnClass = (active) =>
     `px-2 py-1 text-sm rounded ${active ? 'bg-green-700 text-white' : 'bg-gray-100 hover:bg-gray-200 text-gray-700'}`
 
-  const addIconLink = () => {
-    const iconType = window.prompt(
-      'Select icon type:\n1 = LinkedIn\n2 = Portfolio\n3 = Website\n4 = Email\n5 = None (regular link)\n\nEnter number:'
-    )
-
-    const iconMap = {
-      '1': 'linkedin',
-      '2': 'portfolio',
-      '3': 'website',
-      '4': 'email',
-      '5': ''
-    }
-
-    const icon = iconMap[iconType]
-    if (icon === undefined) return // Invalid selection
-
-    const url = window.prompt('Enter link URL:')
-    if (!url) return
-
-    const className = icon ? `icon-link-${icon}` : ''
-    editor.chain().focus().extendMarkRange('link').setLink({
-      href: url,
-      class: className
-    }).run()
-  }
-
   return (
     <div className="flex flex-wrap gap-1 p-2 border-b bg-gray-50">
       <button onClick={() => editor.chain().focus().toggleBold().run()} className={btnClass(editor.isActive('bold'))} type="button">B</button>
@@ -78,12 +52,6 @@ function MenuBar({ editor }) {
         className={btnClass(editor.isActive('link'))}
         type="button"
       >Link</button>
-      <button
-        onClick={addIconLink}
-        className={btnClass(false)}
-        type="button"
-        title="Add link with icon (LinkedIn, Portfolio, etc.)"
-      >Icon Link</button>
       <button
         onClick={() => {
           const url = window.prompt('Enter image URL:')
@@ -118,7 +86,7 @@ export default function RichTextEditor({ content, onChange, placeholder }) {
       <MenuBar editor={editor} />
       <EditorContent
         editor={editor}
-        className="prose max-w-none p-4 min-h-[200px] focus:outline-none [&_.ProseMirror]:outline-none [&_.ProseMirror]:min-h-[180px] [&_.ProseMirror_a]:text-blue-600 [&_.ProseMirror_a]:underline [&_.ProseMirror_a]:font-medium [&_.ProseMirror_a:hover]:text-blue-800 [&_.ProseMirror_a.icon-link-linkedin]:text-[#0077B5] [&_.ProseMirror_a.icon-link-portfolio]:text-green-600 [&_.ProseMirror_a.icon-link-website]:text-green-600 [&_.ProseMirror_a.icon-link-email]:text-green-600"
+        className="prose max-w-none p-4 min-h-[200px] focus:outline-none [&_.ProseMirror]:outline-none [&_.ProseMirror]:min-h-[180px] [&_.ProseMirror_a]:text-blue-600 [&_.ProseMirror_a]:underline [&_.ProseMirror_a]:font-medium [&_.ProseMirror_a:hover]:text-blue-800"
       />
     </div>
   )
