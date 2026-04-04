@@ -25,7 +25,7 @@ export default function FounderTeaserSection({ section }) {
               {content.link_text || 'View Full Profile →'}
             </Link>
             <a
-              href="https://www.linkedin.com/in/dr-jiyoung-an-8050b971/"
+              href="https://www.linkedin.com/in/jiyoung-ellie-an/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn Profile"

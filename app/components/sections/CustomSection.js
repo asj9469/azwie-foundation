@@ -5,7 +5,28 @@ import Link from '@tiptap/extension-link'
 import { sectionBase, sectionBgCream, sectionContainer, sectionLabel, sectionTitle, sectionDesc, academicContent } from './sectionClasses'
 import { LinkedInIcon, PortfolioIcon, WebsiteIcon, EmailIcon } from '../icons/SocialIcons'
 
-const extensions = [StarterKit, Image, Link]
+// Custom Link extension that supports class attribute
+const CustomLink = Link.extend({
+  addAttributes() {
+    return {
+      ...this.parent?.(),
+      class: {
+        default: null,
+        parseHTML: element => element.getAttribute('class'),
+        renderHTML: attributes => {
+          if (!attributes.class) {
+            return {}
+          }
+          return {
+            class: attributes.class,
+          }
+        },
+      },
+    }
+  },
+})
+
+const extensions = [StarterKit, Image, CustomLink]
 
 function renderIconLinks(html) {
   // Parse HTML and inject icon SVGs for icon-link-* classes

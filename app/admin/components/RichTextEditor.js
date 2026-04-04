@@ -6,6 +6,27 @@ import Image from '@tiptap/extension-image'
 import Link from '@tiptap/extension-link'
 import Placeholder from '@tiptap/extension-placeholder'
 
+// Custom Link extension that supports class attribute
+const CustomLink = Link.extend({
+  addAttributes() {
+    return {
+      ...this.parent?.(),
+      class: {
+        default: null,
+        parseHTML: element => element.getAttribute('class'),
+        renderHTML: attributes => {
+          if (!attributes.class) {
+            return {}
+          }
+          return {
+            class: attributes.class,
+          }
+        },
+      },
+    }
+  },
+})
+
 function MenuBar({ editor }) {
   if (!editor) return null
 
@@ -82,7 +103,7 @@ export default function RichTextEditor({ content, onChange, placeholder }) {
     extensions: [
       StarterKit,
       Image,
-      Link.configure({ openOnClick: false }),
+      CustomLink.configure({ openOnClick: false }),
       Placeholder.configure({ placeholder: placeholder || 'Start writing...' }),
     ],
     content: content || '',
