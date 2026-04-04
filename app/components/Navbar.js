@@ -33,12 +33,17 @@ export default function Navbar({ variant = 'main', navItems }) {
 
   useEffect(() => {
     if (mobileOpen) {
+      // Calculate scrollbar width
+      const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth
       document.body.style.overflow = 'hidden'
+      document.body.style.paddingRight = `${scrollbarWidth}px`
     } else {
       document.body.style.overflow = 'unset'
+      document.body.style.paddingRight = '0px'
     }
     return () => {
       document.body.style.overflow = 'unset'
+      document.body.style.paddingRight = '0px'
     }
   }, [mobileOpen])
 
@@ -58,7 +63,7 @@ export default function Navbar({ variant = 'main', navItems }) {
 
   return (
     <>
-      <nav className={`fixed top-0 left-0 right-0 z-[1000] px-12 py-4 flex items-center justify-center transition-all duration-smooth ease-smooth max-md:px-6 ${scrolled ? 'bg-[rgba(250,246,240,0.92)] backdrop-blur-[20px] shadow-[0_1px_20px_rgba(45,90,61,0.06)] py-[0.7rem]' : 'bg-transparent'}`}>
+      <nav className={`fixed top-0 left-0 right-0 z-[1000] px-12 py-4 flex items-center justify-center max-md:justify-end transition-all duration-smooth ease-smooth max-md:px-6 ${scrolled ? 'bg-[rgba(250,246,240,0.92)] backdrop-blur-[20px] shadow-[0_1px_20px_rgba(45,90,61,0.06)] py-[0.7rem]' : 'bg-transparent'}`}>
 <ul className="hidden md:flex gap-9 list-none items-center">
           {variant === 'founder' && (
             <li>
