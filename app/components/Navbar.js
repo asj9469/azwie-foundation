@@ -68,7 +68,7 @@ export default function Navbar({ variant = 'main', navItems }) {
           {variant === 'founder' && (
             <li>
               <Link href="/" className="!text-green-mid !font-semibold nav-link-underline no-underline text-[0.92rem] tracking-[0.04em] uppercase transition-colors duration-smooth ease-smooth hover:!text-green-deep">
-                &larr; Foundation Home
+                Home
               </Link>
             </li>
           )}
@@ -114,7 +114,7 @@ export default function Navbar({ variant = 'main', navItems }) {
             {variant === 'founder' && (
               <li>
                 <Link href="/" className="!text-green-mid !font-semibold no-underline text-[1.2rem] tracking-[0.04em] uppercase transition-colors duration-smooth ease-smooth hover:text-green-deep" onClick={() => setMobileOpen(false)}>
-                  &larr; Foundation Home
+                  Home
                 </Link>
               </li>
             )}

@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react'
 
-export default function Carousel({ slides, autoPlay = true, interval = 4000 }) {
+export default function Carousel({ slides, autoPlay = true, interval = 3000 }) {
   const [current, setCurrent] = useState(0)
   const timerRef = useRef(null)
 

@@ -40,7 +40,7 @@ export default function MediaSection({ section, mediaItems }) {
                       alt: img.alt_text || item.title,
                     }))}
                     autoPlay={true}
-                    interval={4000}
+                    interval={3000}
                   />
                 ) : images.length === 1 ? (
                   <img src={images[0].image_url} alt={images[0].alt_text || item.title} className="w-full h-full object-cover" />

@@ -23,7 +23,7 @@ export default function CommunitySection({ section, categories }) {
                   alt: s.alt_text || undefined,
                   placeholder: s.placeholder || undefined,
                 }))}
-                interval={4500 + Math.random() * 1500}
+                interval={3000}
               />
             </div>
           ))}

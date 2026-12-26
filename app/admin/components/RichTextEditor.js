@@ -69,7 +69,7 @@ function MenuBar({ editor }) {
 export default function RichTextEditor({ content, onChange, placeholder }) {
   const editor = useEditor({
     extensions: [
-      StarterKit,
+      StarterKit.configure({ link: false }),
       Image,
       CustomLink.configure({ openOnClick: false }),
       Placeholder.configure({ placeholder: placeholder || 'Start writing...' }),

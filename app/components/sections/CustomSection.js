@@ -26,7 +26,8 @@ const CustomLink = Link.extend({
   },
 })
 
-const extensions = [StarterKit, Image, CustomLink]
+// StarterKit v3 bundles its own Link; disable it so CustomLink is the only one
+const extensions = [StarterKit.configure({ link: false }), Image, CustomLink]
 
 function renderIconLinks(html) {
   // Parse HTML and inject icon SVGs for icon-link-* classes
@@ -65,6 +66,115 @@ function renderIconLinks(html) {
   return processedHtml
 }
 
+const stripTags = (s) => s.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').trim()
+
+/**
+ * Find where each person's entry starts. Prefers the top-most heading level;
+ * falls back to paragraphs that contain only bold text (e.g. <p><strong>Jane Doe</strong></p>).
+ */
+function findNameMarkers(html) {
+  const levels = [...html.matchAll(/<h([1-6])[\s>]/gi)].map((m) => Number(m[1]))
+  if (levels.length > 0) {
+    const level = Math.min(...levels)
+    const re = new RegExp(`<h${level}[^>]*>([\\s\\S]*?)</h${level}>`, 'gi')
+    return [...html.matchAll(re)]
+  }
+  const boldParaRe = /<p[^>]*>\s*<(strong|b)>([\s\S]*?)<\/\1>\s*<\/p>/gi
+  return [...html.matchAll(boldParaRe)].map((m) => Object.assign([m[0], m[2]], { index: m.index }))
+}
+
+/**
+ * Pull a short role line (e.g. "Executive Director") off the top of a card body:
+ * the first block, if it is a heading or a short paragraph without links.
+ */
+function extractRole(body) {
+  const m = body.match(/^\s*<(h[1-6]|p)[^>]*>([\s\S]*?)<\/\1>/i)
+  if (!m) return { role: '', body }
+  const text = stripTags(m[2])
+  const isHeading = m[1].toLowerCase() !== 'p'
+  if (!text || /<a\s/i.test(m[2]) || (!isHeading && text.length > 80)) return { role: '', body }
+  return { role: m[2], body: body.slice(m[0].length) }
+}
+
+/**
+ * Split rich-text HTML into one card per person.
+ * Returns { intro, cards: [{ title, role, body }] }, or null when no names are found.
+ */
+function splitIntoCards(html) {
+  if (!html) return null
+  // Drop blank spacer lines (empty headings / empty bold paragraphs) so they don't become empty cards
+  html = html
+    .replace(/<h([1-6])[^>]*>(?:\s|&nbsp;|<br\s*\/?>|<\/?(?:strong|b|em|i)>)*<\/h\1>/gi, '')
+    .replace(/<p[^>]*>\s*<(strong|b)>(?:\s|&nbsp;|<br\s*\/?>)*<\/\1>\s*<\/p>/gi, '')
+  const matches = findNameMarkers(html).filter((m) => stripTags(m[1]))
+  if (matches.length === 0) return null
+
+  const intro = html.slice(0, matches[0].index)
+  const cards = matches.map((m, i) => {
+    const start = m.index + m[0].length
+    const end = i + 1 < matches.length ? matches[i + 1].index : html.length
+    const rawBody = html.slice(start, end)
+    // "Name - Role" in the name line: show the role on its own line under the name
+    const dash = m[1].match(/^([\s\S]*?)\s+[-–—]\s+([\s\S]+)$/)
+    if (dash && stripTags(dash[1])) return { title: dash[1], role: dash[2], body: rawBody }
+    const { role, body } = extractRole(rawBody)
+    return { title: m[1], role, body }
+  })
+  return { intro, cards }
+}
+
+const richTextClasses = '[&_p]:text-text-secondary [&_p]:leading-[1.8] [&_p]:mb-4 [&_h2]:font-display [&_h2]:text-green-deep [&_h2]:text-2xl [&_h2]:mb-4 [&_h3]:font-display [&_h3]:text-green-deep [&_h3]:text-xl [&_h3]:mb-3 [&_a]:text-[#5B9BD5] [&_a]:underline [&_a.icon-link-linkedin]:text-[#0077B5] [&_a.icon-link-portfolio]:text-green-deep [&_a.icon-link-website]:text-green-deep [&_a.icon-link-email]:text-green-deep [&_a]:transition-colors [&_a:hover]:text-[#3D7AB8] [&_a.icon-link-linkedin:hover]:text-[#005885] [&_img]:rounded-md [&_img]:my-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6'
+
+function CollapsibleCards({ intro, cards }) {
+  return (
+    <div className={`reveal ${richTextClasses}`}>
+      {intro && intro.trim() && <div dangerouslySetInnerHTML={{ __html: intro }} />}
+      <div className="flex flex-col gap-4">
+        {cards.map((card, i) => (
+          <details
+            key={i}
+            className="group bg-white border border-green-deep/15 rounded-sm shadow-sm transition-shadow duration-smooth ease-smooth hover:shadow-md open:shadow-md"
+          >
+            <summary className="flex items-center justify-between gap-4 px-6 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+              <span className="flex flex-col gap-1 min-w-0">
+                <span
+                  className="font-display text-green-deep text-xl leading-snug [&_a]:no-underline [&_strong]:font-normal"
+                  dangerouslySetInnerHTML={{ __html: card.title }}
+                />
+                {card.role && (
+                  <span
+                    className="text-[0.85rem] font-semibold tracking-[0.08em] uppercase text-gold [&_strong]:font-semibold [&_em]:not-italic"
+                    dangerouslySetInnerHTML={{ __html: card.role }}
+                  />
+                )}
+              </span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="shrink-0 text-green-mid transition-transform duration-smooth ease-smooth group-open:rotate-180"
+                aria-hidden="true"
+              >
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </summary>
+            <div
+              className="px-6 pb-5 border-t border-green-deep/10 pt-4 [&_hr]:hidden [&>*:last-child]:mb-0"
+              dangerouslySetInnerHTML={{ __html: card.body }}
+            />
+          </details>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 export default function CustomSection({ section }) {
   const content = section.static_content
 
@@ -81,6 +191,9 @@ export default function CustomSection({ section }) {
 
   // Process icon links
   const processedHtml = renderIconLinks(html)
+  // Team sections always show each person as a collapsible card
+  const isTeamSection = /\bteam\b/i.test(section.title || '')
+  const cardLayout = isTeamSection ? splitIntoCards(processedHtml) : null
 
   return (
     <section className={`${sectionBgCream} ${sectionBase}`} id={section.section_id}>
@@ -91,7 +204,11 @@ export default function CustomSection({ section }) {
       </div>
       {processedHtml && (
         <div className={academicContent}>
-          <div className="reveal [&_p]:text-text-secondary [&_p]:leading-[1.8] [&_p]:mb-4 [&_h2]:font-display [&_h2]:text-green-deep [&_h2]:text-2xl [&_h2]:mb-4 [&_h3]:font-display [&_h3]:text-green-deep [&_h3]:text-xl [&_h3]:mb-3 [&_a]:text-[#5B9BD5] [&_a]:underline [&_a.icon-link-linkedin]:text-[#0077B5] [&_a.icon-link-portfolio]:text-green-deep [&_a.icon-link-website]:text-green-deep [&_a.icon-link-email]:text-green-deep [&_a]:transition-colors [&_a:hover]:text-[#3D7AB8] [&_a.icon-link-linkedin:hover]:text-[#005885] [&_img]:rounded-md [&_img]:my-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6" dangerouslySetInnerHTML={{ __html: processedHtml }} />
+          {cardLayout ? (
+            <CollapsibleCards intro={cardLayout.intro} cards={cardLayout.cards} />
+          ) : (
+            <div className={`reveal ${richTextClasses}`} dangerouslySetInnerHTML={{ __html: processedHtml }} />
+          )}
         </div>
       )}
     </section>
