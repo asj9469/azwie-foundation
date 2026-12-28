@@ -176,19 +176,21 @@ function StaticFallback() {
       <section className="bg-cream py-24 px-12 max-md:py-16 max-md:px-6" id="research">
         <div className="max-w-[1100px] mx-auto mb-12 reveal">
           <div className="flex items-center flex-wrap gap-x-6 gap-y-3 mb-4">
-            <div className="font-display text-[clamp(2.2rem,4vw,3.2rem)] font-normal text-green-deep leading-tight">Research &amp; Publications</div>
+            <div className="font-display text-[clamp(2.2rem,4vw,3.2rem)] font-normal text-green-deep leading-tight">Featured Publications</div>
             <ResearchProfileLinks />
           </div>
         </div>
         <div className="max-w-[1100px] mx-auto">
           <h3 className="font-display text-[1.4rem] text-green-deep mb-5 text-center font-medium reveal">Azwie Foundation Affiliated Publications</h3>
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(320px,1fr))] gap-6 mb-12">
+          <div className="flex flex-col gap-4 mb-12">
             {featuredPubs.map((pub, i) => (
-              <div key={i} className="card-left-accent-green bg-white rounded-md p-7 shadow-card transition-all duration-smooth ease-smooth border border-[rgba(45,90,61,0.06)] flex flex-col hover:-translate-y-1 hover:shadow-medium hover:bg-[#FFFDF8] hover:border-gold-pale reveal" style={{ animationDelay: `${i * 0.1}s` }}>
-                <div className="text-[0.78rem] font-semibold text-gold tracking-[0.1em] uppercase mb-2">{pub.year}</div>
-                <div className="font-display text-[1.15rem] font-semibold text-green-deep mb-2.5 leading-snug">{pub.title}</div>
-                <div className="text-[0.88rem] text-text-muted italic">{pub.journal}</div>
-                {pub.azwie && <span className="inline-flex self-start items-center gap-1 bg-gold-pale text-brown px-3 py-1 rounded-xl text-[0.75rem] font-semibold mt-auto tracking-[0.04em]">Azwie Foundation</span>}
+              <div key={i} className="card-left-accent-green bg-white rounded-md py-6 px-7 shadow-card transition-all duration-smooth ease-smooth border border-[rgba(45,90,61,0.06)] flex items-center justify-between gap-6 max-md:flex-col max-md:items-start max-md:gap-3 hover:-translate-y-1 hover:shadow-medium hover:bg-[#FFFDF8] hover:border-gold-pale reveal" style={{ animationDelay: `${i * 0.1}s` }}>
+                <div className="min-w-0">
+                  <div className="text-[0.78rem] font-semibold text-gold tracking-[0.1em] uppercase mb-2">{pub.year}</div>
+                  <div className="font-display text-[1.15rem] font-semibold text-green-deep mb-1.5 leading-snug">{pub.title}</div>
+                  <div className="text-[0.88rem] text-text-muted italic">{pub.journal}</div>
+                </div>
+                {pub.azwie && <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap bg-gold-pale text-brown px-3 py-1 rounded-xl text-[0.75rem] font-semibold tracking-[0.04em]">Azwie Foundation</span>}
               </div>
             ))}
           </div>
