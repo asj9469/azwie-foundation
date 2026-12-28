@@ -130,9 +130,9 @@ function StaticFallback() {
             <h3>Our Mission</h3>
             <p>The Azwie Foundation is dedicated to improving health outcomes through interdisciplinary research, education, and community engagement. Founded by <strong>Dr. Jiyoung An</strong>, the Foundation bridges academic expertise with real-world impact — particularly for immigrant communities, multicultural families, and underserved populations.</p>
             <p>With deep roots in both Korean and American public health systems, the Foundation draws on decades of academic experience at institutions including New York University, Stanford University, Seoul National University, and Rutgers University, as well as global partnerships with organizations such as the WHO, KOICA, and Korea&apos;s National Institute of Health.</p>
-            <div className="flex flex-wrap gap-3 mt-8">
+            <div className="flex flex-wrap gap-2 mt-6">
               {focusAreas.map((area) => (
-                <span key={area} className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-[0.85rem] font-medium bg-green-mist text-green-deep border border-green-pale transition-all duration-smooth ease-smooth hover:bg-green-mid hover:text-white hover:border-green-mid">
+                <span key={area} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[0.75rem] font-medium bg-green-mist text-green-deep border border-green-pale transition-all duration-smooth ease-smooth hover:bg-green-mid hover:text-white hover:border-green-mid">
                   <span className="w-1.5 h-1.5 bg-green-light rounded-full" />{area}
                 </span>
               ))}

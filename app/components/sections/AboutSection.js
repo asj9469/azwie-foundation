@@ -32,9 +32,9 @@ export default function AboutSection({ section, focusAreas }) {
             : paragraphs.map((p, i) => <p key={i}>{p}</p>)
           }
           {areas.length > 0 && (
-            <div className="flex flex-wrap gap-3 mt-8">
+            <div className="flex flex-wrap gap-2 mt-6">
               {areas.map((area) => (
-                <span key={area.id || area.name} className="inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-[0.85rem] font-medium bg-green-mist text-green-deep border border-green-pale transition-all duration-smooth ease-smooth hover:bg-green-mid hover:text-white hover:border-green-mid">
+                <span key={area.id || area.name} className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[0.75rem] font-medium bg-green-mist text-green-deep border border-green-pale transition-all duration-smooth ease-smooth hover:bg-green-mid hover:text-white hover:border-green-mid">
                   <span className="w-1.5 h-1.5 bg-green-light rounded-full" />
                   {area.name}
                 </span>
