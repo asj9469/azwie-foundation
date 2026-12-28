@@ -1,5 +1,5 @@
 // Dr. An's research profiles, shown as round outlined icon buttons.
-// Size, border and logo scale match the LinkedIn button in FounderTeaserSection.
+// Shown beside the LinkedIn button in FounderTeaserSection; size, border and logo scale match it.
 
 function GoogleScholarIcon() {
   return (

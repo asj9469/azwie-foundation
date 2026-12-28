@@ -1,4 +1,3 @@
-import ResearchProfileLinks from '../ResearchProfileLinks'
 import { sectionBase, sectionBgCream, sectionContainer, sectionLabel, sectionTitle, academicContent, subsectionTitle } from './sectionClasses'
 
 export default function PublicationsPreviewSection({ section, publications }) {
@@ -8,10 +7,7 @@ export default function PublicationsPreviewSection({ section, publications }) {
     <section className={`${sectionBgCream} ${sectionBase}`} id={section.section_id}>
       <div className={`${sectionContainer} reveal`}>
         <div className={`${sectionLabel} reveal`}>{section.label}</div>
-        <div className="flex items-center flex-wrap gap-x-6 gap-y-3 mb-4">
-          <div className={`${sectionTitle} !mb-0`}>{section.title}</div>
-          <ResearchProfileLinks />
-        </div>
+        <div className={sectionTitle}>{section.title}</div>
       </div>
       <div className={academicContent}>
         <h3 className={`${subsectionTitle} reveal`}>{section.static_content?.affiliated_heading}</h3>

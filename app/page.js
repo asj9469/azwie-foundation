@@ -149,7 +149,10 @@ function StaticFallback() {
           <div className="[&_p]:text-text-secondary [&_p]:mb-5 [&_p]:leading-[1.85]">
             <p>Dr. Jiyoung An is a distinguished researcher and educator whose career spans five major universities, global health organizations including the WHO, and over 50 peer-reviewed publications.</p>
             <p>With academic appointments at NYU, Stanford, Rutgers, Seoul National University, and the University of Hawai&apos;i, Dr. An brings a uniquely global perspective to health research and community service.</p>
-            <Link href="/founder" className="inline-flex items-center gap-2 py-3.5 px-8 bg-green-deep text-white font-body text-[0.9rem] font-semibold tracking-[0.06em] uppercase no-underline rounded-xl transition-all duration-smooth ease-smooth mt-2 hover:bg-green-mid hover:-translate-y-0.5 hover:shadow-medium">View Full Profile &rarr;</Link>
+            <div className="flex items-center flex-wrap gap-3 mt-2">
+              <Link href="/founder" className="inline-flex items-center gap-2 py-3.5 px-8 bg-green-deep text-white font-body text-[0.9rem] font-semibold tracking-[0.06em] uppercase no-underline rounded-xl transition-all duration-smooth ease-smooth hover:bg-green-mid hover:-translate-y-0.5 hover:shadow-medium">View Full Profile &rarr;</Link>
+              <ResearchProfileLinks />
+            </div>
           </div>
         </div>
       </section>
@@ -175,10 +178,7 @@ function StaticFallback() {
 
       <section className="bg-cream py-24 px-12 max-md:py-16 max-md:px-6" id="research">
         <div className="max-w-[1100px] mx-auto mb-12 reveal">
-          <div className="flex items-center flex-wrap gap-x-6 gap-y-3 mb-4">
-            <div className="font-display text-[clamp(2.2rem,4vw,3.2rem)] font-normal text-green-deep leading-tight">Featured Publications</div>
-            <ResearchProfileLinks />
-          </div>
+          <div className="font-display text-[clamp(2.2rem,4vw,3.2rem)] font-normal text-green-deep leading-tight mb-4">Azwie-Affiliated Publications</div>
         </div>
         <div className="max-w-[1100px] mx-auto">
           <h3 className="font-display text-[1.4rem] text-green-deep mb-5 text-center font-medium reveal">Azwie Foundation Affiliated Publications</h3>
