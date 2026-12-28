@@ -5,8 +5,9 @@ import { useSectionCrud } from '../helpers/useSectionCrud'
 import CrudPage from '../components/CrudPage'
 import FormField from '../components/FormField'
 import ImageUploader from '../components/ImageUploader'
+import { APPOINTMENT_TYPES, getAppointmentType } from '../../components/appointmentTypes'
 
-const emptyAppt = { logo_url: '', name: '' }
+const emptyAppt = { logo_url: '', name: '', appointment_type: '' }
 const emptyGlobal = { name: '', abbr: '', logo_url: '' }
 
 export default function AppointmentsAdmin() {
@@ -19,6 +20,7 @@ export default function AppointmentsAdmin() {
     ? [
         { key: 'logo_url', label: 'Logo', render: (v) => v ? <img src={v} alt="" className="w-8 h-8 object-contain rounded border bg-white p-0.5" /> : '—' },
         { key: 'name', label: 'Name' },
+        { key: 'appointment_type', label: 'Type', render: (_, row) => APPOINTMENT_TYPES.find((t) => t.value === getAppointmentType(row || {}))?.label },
       ]
     : [
         { key: 'logo_url', label: 'Logo', render: (v) => v ? <img src={v} alt="" className="w-8 h-8 object-contain rounded border bg-white p-0.5" /> : '—' },
@@ -51,6 +53,7 @@ export default function AppointmentsAdmin() {
     return (
       <>
         <FormField label="Name" name="name" value={form.name} onChange={setField} />
+        <FormField label="Type" name="appointment_type" type="select" value={getAppointmentType(form)} onChange={setField} options={APPOINTMENT_TYPES} />
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">Logo</label>
           {form.logo_url ? (
@@ -67,7 +70,7 @@ export default function AppointmentsAdmin() {
   }
 
   const buildPayload = (form) =>
-    isAppt ? { logo_url: form.logo_url || null, name: form.name } : { name: form.name, abbr: form.abbr, logo_url: form.logo_url || null }
+    isAppt ? { logo_url: form.logo_url || null, name: form.name, appointment_type: getAppointmentType(form) } : { name: form.name, abbr: form.abbr, logo_url: form.logo_url || null }
 
   const noun = isAppt ? 'Appointment' : 'Experience'
 
