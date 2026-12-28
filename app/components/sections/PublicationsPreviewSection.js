@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import { sectionBase, sectionBgCream, sectionContainer, sectionLabel, sectionTitle, academicContent, subsectionTitle } from './sectionClasses'
 
 export default function PublicationsPreviewSection({ section, publications }) {
@@ -23,9 +22,6 @@ export default function PublicationsPreviewSection({ section, publications }) {
               )}
             </div>
           ))}
-          <Link href="/founder#publications" className="rounded-md p-7 flex items-center justify-center no-underline text-green-deep font-body font-semibold text-[0.95rem] tracking-[0.03em] border-2 border-dashed border-[rgba(45,90,61,0.2)] bg-transparent hover:bg-[rgba(45,90,61,0.12)] hover:border-solid reveal">
-            <span>View all publications &rarr;</span>
-          </Link>
         </div>
       </div>
     </section>
