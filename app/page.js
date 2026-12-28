@@ -3,6 +3,7 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import ClientAnimations from './components/ClientAnimations'
 import SectionRenderer from './components/SectionRenderer'
+import ResearchProfileLinks from './components/ResearchProfileLinks'
 
 // Fallback imports for when Supabase is not configured
 import {
@@ -174,7 +175,10 @@ function StaticFallback() {
 
       <section className="bg-cream py-24 px-12 max-md:py-16 max-md:px-6" id="research">
         <div className="max-w-[1100px] mx-auto mb-12 reveal">
-          <div className="font-display text-[clamp(2.2rem,4vw,3.2rem)] font-normal text-green-deep leading-tight mb-4">Research &amp; Publications</div>
+          <div className="flex items-center flex-wrap gap-x-6 gap-y-3 mb-4">
+            <div className="font-display text-[clamp(2.2rem,4vw,3.2rem)] font-normal text-green-deep leading-tight">Research &amp; Publications</div>
+            <ResearchProfileLinks />
+          </div>
         </div>
         <div className="max-w-[1100px] mx-auto">
           <h3 className="font-display text-[1.4rem] text-green-deep mb-5 text-center font-medium reveal">Azwie Foundation Affiliated Publications</h3>
