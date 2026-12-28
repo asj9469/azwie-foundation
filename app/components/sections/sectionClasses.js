@@ -1,8 +1,24 @@
 // Shared Tailwind class strings used across section components
 
 export const sectionBase = 'py-24 px-12 md:px-12 max-md:py-16 max-md:px-6'
-export const sectionBgCream = 'bg-cream'
-export const sectionBgWhite = 'bg-white'
+// Tighter vertical spacing, used by the Founder page's collapsible sections
+export const sectionCompact = 'py-9 px-12 max-md:py-6 max-md:px-6'
+// Section backgrounds alternate white / cream automatically, based on order on the page.
+// Hero banners keep their own gradient and are not counted.
+const HERO_TYPES = ['hero', 'founder_hero']
+
+export function withAlternatingBackgrounds(sections) {
+  let count = 0
+  return sections.map((section) => {
+    const type = section.data?.content_type || section.slug
+    if (HERO_TYPES.includes(type)) return section
+    return { ...section, background: count++ % 2 === 0 ? 'white' : 'cream' }
+  })
+}
+
+export const sectionBg = (section) => (section.background === 'white' ? 'bg-white' : 'bg-cream')
+// Tinted cards use the opposite color so they stand out from their section
+export const cardBg = (section) => (section.background === 'white' ? 'bg-cream' : 'bg-white')
 
 export const sectionContainer = 'max-w-[1100px] mx-auto mb-12'
 export const sectionHeader = 'text-center mb-16'

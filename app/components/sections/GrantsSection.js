@@ -1,7 +1,8 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { sectionBase, sectionBgCream, sectionContainer, sectionLabel, sectionTitle, academicContent, showMoreBtn } from './sectionClasses'
+import CollapsibleSection from '../CollapsibleSection'
+import { academicContent, showMoreBtn } from './sectionClasses'
 
 const MOBILE_LIMIT = 3
 const DESKTOP_LIMIT = 6
@@ -32,13 +33,9 @@ export default function GrantsSection({ section, grants }) {
   const shown = allGrants.slice(0, visible)
 
   return (
-    <section className={`${section.background === 'white' ? 'bg-white' : sectionBgCream} ${sectionBase}`} id={section.section_id}>
-      <div className={`${sectionContainer} reveal`}>
-        <div className={sectionLabel}>{section.label}</div>
-        <div className={sectionTitle}>{section.title}</div>
-      </div>
+    <CollapsibleSection section={section}>
       <div className={academicContent}>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-6 mt-8">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-6">
           {shown.map((g, i) => (
             <div key={g.id || i} className="bg-white rounded-md p-6 shadow-card border border-[rgba(45,90,61,0.06)] transition-all duration-smooth ease-smooth hover:-translate-y-[3px] hover:shadow-medium hover:bg-[#FFFDF8] hover:border-gold-pale reveal">
               <div className="text-[0.75rem] font-semibold text-gold uppercase tracking-[0.1em] mb-1.5">{g.role}</div>
@@ -57,6 +54,6 @@ export default function GrantsSection({ section, grants }) {
           </button>
         )}
       </div>
-    </section>
+    </CollapsibleSection>
   )
 }

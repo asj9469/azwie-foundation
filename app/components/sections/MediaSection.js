@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import MediaModal from '../MediaModal'
 import Carousel from '../Carousel'
-import { sectionBase, sectionBgWhite, sectionContainer, sectionLabel, sectionTitle } from './sectionClasses'
+import { sectionBase, sectionBg, cardBg, sectionContainer, sectionLabel, sectionTitle } from './sectionClasses'
 
 function getImages(item) {
   if (item.images && item.images.length > 0) return item.images
@@ -15,7 +15,7 @@ export default function MediaSection({ section, mediaItems }) {
   const [selectedItem, setSelectedItem] = useState(null)
 
   return (
-    <section className={`${sectionBgWhite} ${sectionBase}`} id={section.section_id}>
+    <section className={`${sectionBg(section)} ${sectionBase}`} id={section.section_id}>
       <div className={`${sectionContainer} reveal`}>
         <div className={`${sectionLabel} reveal`}>{section?.label}</div>
         <div className={sectionTitle}>{section?.title}</div>
@@ -26,7 +26,7 @@ export default function MediaSection({ section, mediaItems }) {
           return (
             <div
               key={item.id || i}
-              className="bg-cream border border-[rgba(45,90,61,0.06)] rounded-md overflow-hidden transition-all duration-smooth ease-smooth hover:-translate-y-1 hover:shadow-medium hover:bg-[#FFFDF8] hover:border-gold-pale cursor-pointer reveal"
+              className={`${cardBg(section)} border border-[rgba(45,90,61,0.06)] rounded-md overflow-hidden transition-all duration-smooth ease-smooth hover:-translate-y-1 hover:shadow-medium hover:bg-[#FFFDF8] hover:border-gold-pale cursor-pointer reveal`}
               onClick={() => setSelectedItem(item)}
               onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedItem(item) } }}
               role="button"

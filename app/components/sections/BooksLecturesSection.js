@@ -2,45 +2,42 @@
 
 import { useState } from 'react'
 import BookCoverModal from '../BookCoverModal'
-import { sectionBase, sectionBgCream, sectionContainer, sectionLabel, sectionTitle, academicContent, serviceSubtitle } from './sectionClasses'
+import CollapsibleSection from '../CollapsibleSection'
+import { academicContent, serviceSubtitle } from './sectionClasses'
 
 export default function BooksLecturesSection({ section, books, lectures }) {
   const [selectedBook, setSelectedBook] = useState(null)
 
   return (
-    <section className={`${sectionBgCream} ${sectionBase}`} id={section.section_id}>
-      <div className={`${sectionContainer} reveal`}>
-        <div className={`${sectionLabel} reveal`}>{section.label}</div>
-        <div className={sectionTitle}>{section.title}</div>
-      </div>
+    <CollapsibleSection section={section}>
       <div className={academicContent}>
-        <h4 className={`${serviceSubtitle} reveal`}>{section.static_content?.books_heading}</h4>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-6 max-md:grid-cols-1">
+        <h4 className={`${serviceSubtitle} !mt-0 reveal`}>{section.static_content?.books_heading}</h4>
+        <div className="grid grid-cols-4 gap-5 max-lg:grid-cols-2 max-sm:grid-cols-1">
           {(books || []).map((b, i) => (
             <div
               key={b.id || i}
-              className={`card-left-accent-gold bg-white rounded-md p-6 shadow-card border border-[rgba(45,90,61,0.06)] transition-all duration-smooth ease-smooth cursor-pointer hover:-translate-y-[3px] hover:shadow-medium hover:bg-[#FFFDF8] hover:border-gold-pale reveal ${b.cover_image ? 'flex items-start gap-4' : ''}`}
+              className={`card-left-accent-gold bg-white rounded-md p-5 shadow-card border border-[rgba(45,90,61,0.06)] transition-all duration-smooth ease-smooth cursor-pointer hover:-translate-y-[3px] hover:shadow-medium hover:bg-[#FFFDF8] hover:border-gold-pale reveal`}
               onClick={() => setSelectedBook(b)}
               role="button"
               tabIndex={0}
               onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedBook(b) } }}
             >
-              <div className="flex-1 min-w-0">
+              {b.cover_image && (
+                <img className="block h-40 w-auto max-w-full object-contain rounded mb-4 shadow-[0_2px_8px_rgba(0,0,0,0.12)]" src={b.cover_image} alt={`Cover of ${b.title}`} />
+              )}
+              <div className="min-w-0">
                 <div className="text-[0.72rem] font-semibold text-gold uppercase tracking-[0.1em] mb-1.5">{b.type}</div>
-                <div className="font-display text-[1.1rem] font-semibold text-green-deep leading-snug mb-2">
+                <div className="font-display text-[0.95rem] font-semibold text-green-deep leading-snug mb-2">
                   {b.title}
                   {b.type === 'Book Chapter' && b.book_title && <>, {b.book_title}</>}
-                  {b.edition && <> ({b.edition} ed.)</>}
                 </div>
                 <div className="text-[0.85rem] text-text-muted italic">
                   {b.publisher && <>{b.publisher}</>}
                   {b.publisher && b.year && ', '}
                   {b.year}
+                  {b.edition && <> ({b.edition} ed.)</>}
                 </div>
               </div>
-              {b.cover_image && (
-                <img className="w-[60px] h-20 object-cover rounded flex-shrink-0 shadow-[0_2px_8px_rgba(0,0,0,0.12)]" src={b.cover_image} alt={`Cover of ${b.title}`} />
-              )}
             </div>
           ))}
         </div>
@@ -60,6 +57,6 @@ export default function BooksLecturesSection({ section, books, lectures }) {
       {selectedBook && (
         <BookCoverModal book={selectedBook} onClose={() => setSelectedBook(null)} />
       )}
-    </section>
+    </CollapsibleSection>
   )
 }

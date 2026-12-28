@@ -1,7 +1,8 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { sectionBase, sectionBgCream, sectionContainer, sectionLabel, sectionTitle, academicContent, showMoreBtn, serviceSubtitle } from './sectionClasses'
+import CollapsibleSection from '../CollapsibleSection'
+import { academicContent, showMoreBtn, serviceSubtitle } from './sectionClasses'
 
 const MOBILE_LIMIT = 3
 const DESKTOP_LIMIT = 6
@@ -38,13 +39,9 @@ export default function AwardsSection({ section, awards, fellowships }) {
   }
 
   return (
-    <section className={`${sectionBgCream} ${sectionBase}`} id={section.section_id}>
-      <div className={`${sectionContainer} reveal`}>
-        <div className={sectionLabel}>{section.label}</div>
-        <div className={sectionTitle}>{section.title}</div>
-      </div>
+    <CollapsibleSection section={section}>
       <div className={academicContent}>
-        <h4 className={`${serviceSubtitle} reveal`}>{section.static_content?.awards_heading}</h4>
+        <h4 className={`${serviceSubtitle} !mt-0 reveal`}>{section.static_content?.awards_heading}</h4>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-4">
           {shownAwards.map((a, i) => (
             <div key={a.id || i} className="bg-white rounded-md py-5 px-6 shadow-card border border-[rgba(45,90,61,0.06)] border-l-4 border-l-gold transition-all duration-smooth ease-smooth hover:-translate-y-[3px] hover:shadow-medium hover:bg-[#FFFDF8] hover:border-gold-pale hover:border-l-gold reveal">
@@ -78,6 +75,6 @@ export default function AwardsSection({ section, awards, fellowships }) {
           </button>
         )}
       </div>
-    </section>
+    </CollapsibleSection>
   )
 }

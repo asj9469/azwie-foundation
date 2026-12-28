@@ -3,6 +3,7 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import ClientAnimations from './components/ClientAnimations'
 import SectionRenderer from './components/SectionRenderer'
+import { withAlternatingBackgrounds } from './components/sections/sectionClasses'
 import ResearchProfileLinks from './components/ResearchProfileLinks'
 
 // Fallback imports for when Supabase is not configured
@@ -79,7 +80,7 @@ export default async function Home() {
         variant="main"
         navItems={data.navItems.map((n) => ({ label: n.label, href: n.href }))}
       />
-      {data.sections.map((section) => (
+      {withAlternatingBackgrounds(data.sections).map((section) => (
         <SectionRenderer
           key={section.id}
           section={section}
@@ -140,7 +141,7 @@ function StaticFallback() {
         </div>
       </section>
 
-      <section className="bg-white py-24 px-12 max-md:py-16 max-md:px-6" id="founder">
+      <section className="bg-cream py-24 px-12 max-md:py-16 max-md:px-6" id="founder">
         <div className="max-w-[1100px] mx-auto mb-12">
           <div className="font-display text-[clamp(2.2rem,4vw,3.2rem)] font-normal text-green-deep leading-tight mb-4 reveal">Dr. Jiyoung An</div>
         </div>
@@ -197,7 +198,7 @@ function StaticFallback() {
         </div>
       </section>
 
-      <MediaSectionComp section={{ title: 'In the Spotlight' }} mediaItems={mediaItems} />
+      <MediaSectionComp section={{ title: 'In the Spotlight', background: 'white' }} mediaItems={mediaItems} />
 
       <section className="bg-cream py-24 px-12 max-md:py-16 max-md:px-6 text-center" id="contact">
         <div className="max-w-[1100px] mx-auto mb-12 text-center reveal">

@@ -68,7 +68,7 @@ function normalizeSection(section) {
     label: d.label || '',
     subtitle: d.subtitle,
     description: d.description,
-    background: d.background || 'default',
+    background: section.background, // set by withAlternatingBackgrounds
     content_type: contentType,
     component_style: d.component_style || 'default',
     static_content: d,

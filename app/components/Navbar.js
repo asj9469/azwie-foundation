@@ -51,11 +51,15 @@ export default function Navbar({ variant = 'main', navItems }) {
     setMobileOpen(false)
     const el = document.getElementById(id)
     if (!el) return
-    if (window.lenis) {
-      window.lenis.scrollTo(el)
-    } else {
-      el.scrollIntoView({ behavior: 'smooth' })
-    }
+    // Wait a frame so a collapsed section can open first, then scroll using the new page height
+    requestAnimationFrame(() => {
+      if (window.lenis) {
+        window.lenis.resize()
+        window.lenis.scrollTo(el, { offset: -(parseFloat(getComputedStyle(el).scrollMarginTop) || 0) })
+      } else {
+        el.scrollIntoView({ behavior: 'smooth' })
+      }
+    })
   }
 
   const defaultItems = variant === 'main' ? mainNavItems : founderNavItems

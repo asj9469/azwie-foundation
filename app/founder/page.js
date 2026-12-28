@@ -3,6 +3,7 @@ import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import ClientAnimations from '../components/ClientAnimations'
 import SectionRenderer from '../components/SectionRenderer'
+import { withAlternatingBackgrounds } from '../components/sections/sectionClasses'
 
 // Fallback imports
 import {
@@ -86,7 +87,7 @@ export default async function FounderPage() {
         variant="founder"
         navItems={data.navItems.map((n) => ({ label: n.label, href: n.href }))}
       />
-      {data.sections.map((section) => (
+      {withAlternatingBackgrounds(data.sections).map((section) => (
         <SectionRenderer
           key={section.id}
           section={section}
@@ -123,29 +124,29 @@ function StaticFallback() {
         },
       }} />
       <EducationSection
-        section={{ label: 'Education', title: 'Academic Background', content_type: 'education' }}
+        section={{ label: 'Education', title: 'Academic Background', content_type: 'education', background: 'white' }}
         education={staticEducation.map((e, i) => ({ ...e, id: i, is_current: e.current }))}
       />
       <AppointmentsSection
-        section={{ title: 'Academic Appointments\n& Global Experience', content_type: 'appointments' }}
+        section={{ title: 'Academic Appointments\n& Global Experience', content_type: 'appointments', background: 'cream' }}
         appointments={staticAppointments.map((a, i) => ({ ...a, id: i }))}
         globalExperience={staticGlobalExp.map((g, i) => ({ ...g, id: i }))}
       />
       <PublicationsSection
-        section={{ label: 'Research & Publications', title: 'Publications', content_type: 'publications' }}
+        section={{ label: 'Research & Publications', title: 'Publications', content_type: 'publications', background: 'white' }}
         publications={allPubs.map((p, i) => ({ ...p, id: i }))}
       />
       <GrantsSection
-        section={{ label: 'Research Funding', title: 'Research Grants', content_type: 'grants', background: 'white' }}
+        section={{ label: 'Research Funding', title: 'Research Grants', content_type: 'grants', background: 'cream' }}
         grants={allGrants.map((g, i) => ({ ...g, id: i }))}
       />
       <AwardsSection
-        section={{ label: 'Recognition', title: 'Awards & Honors', content_type: 'awards' }}
+        section={{ label: 'Recognition', title: 'Awards & Honors', content_type: 'awards', background: 'white' }}
         awards={staticAwards.map((a, i) => ({ ...a, id: i }))}
         fellowships={staticFellowships.map((f, i) => ({ ...f, id: i }))}
       />
       <BooksLecturesSection
-        section={{ title: 'Books & Invited Lectures', content_type: 'books_lectures' }}
+        section={{ title: 'Books & Invited Lectures', content_type: 'books_lectures', background: 'cream' }}
         books={staticBooks.map((b, i) => ({ ...b, id: i }))}
         lectures={staticLectures.map((l, i) => ({ ...l, id: i }))}
       />

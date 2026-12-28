@@ -1,10 +1,10 @@
-import { sectionBase, sectionBgCream, sectionContainer, sectionLabel, sectionTitle, academicContent, subsectionTitle } from './sectionClasses'
+import { sectionBase, sectionBg, sectionContainer, sectionLabel, sectionTitle, academicContent, subsectionTitle } from './sectionClasses'
 
 export default function PublicationsPreviewSection({ section, publications }) {
   const featured = (publications || []).filter((p) => p.is_featured)
 
   return (
-    <section className={`${sectionBgCream} ${sectionBase}`} id={section.section_id}>
+    <section className={`${sectionBg(section)} ${sectionBase}`} id={section.section_id}>
       <div className={`${sectionContainer} reveal`}>
         <div className={`${sectionLabel} reveal`}>{section.label}</div>
         <div className={sectionTitle}>{section.title}</div>

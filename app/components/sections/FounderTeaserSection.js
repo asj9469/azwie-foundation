@@ -1,12 +1,12 @@
 import Link from 'next/link'
 import ResearchProfileLinks from '../ResearchProfileLinks'
-import { sectionBase, sectionBgWhite, sectionContainer, sectionLabel, sectionTitle } from './sectionClasses'
+import { sectionBase, sectionBg, sectionContainer, sectionLabel, sectionTitle } from './sectionClasses'
 
 export default function FounderTeaserSection({ section }) {
   const content = section.static_content || {}
 
   return (
-    <section className={`${sectionBgWhite} ${sectionBase}`} id={section.section_id}>
+    <section className={`${sectionBg(section)} ${sectionBase}`} id={section.section_id}>
       <div className={sectionContainer}>
         <div className={`${sectionLabel} reveal`}>{section.label}</div>
         <div className={`${sectionTitle} reveal`}>{section.title || content.name || 'Dr. Jiyoung An'}</div>

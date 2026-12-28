@@ -1,17 +1,15 @@
-import { sectionBase, sectionBgCream, sectionContainer, sectionLabel, sectionTitle, serviceSubtitle } from './sectionClasses'
+import CollapsibleSection from '../CollapsibleSection'
+import { serviceSubtitle } from './sectionClasses'
 
 export default function AppointmentsSection({ section, appointments, globalExperience }) {
   return (
-    <section className={`${sectionBgCream} ${sectionBase}`} id={section.section_id}>
-      <div className={`${sectionContainer} reveal`}>
-        <div className={`${sectionLabel} reveal`}>{section.label}</div>
-        <div className={sectionTitle} dangerouslySetInnerHTML={{
-          __html: (section.title || '').replace(/\n/g, '<br />')
-        }} />
-      </div>
+    <CollapsibleSection
+      section={section}
+      title={<span dangerouslySetInnerHTML={{ __html: (section.title || '').replace(/\n/g, '<br />') }} />}
+    >
       <div className="grid grid-cols-2 gap-12 max-w-[1100px] mx-auto max-md:grid-cols-1">
         <div className="reveal">
-          <h3 className={serviceSubtitle}>{section.static_content?.appointments_heading || 'Academic Appointments'}</h3>
+          <h3 className={`${serviceSubtitle} !mt-0`}>{section.static_content?.appointments_heading || 'Academic Appointments'}</h3>
           <div className="flex flex-col gap-4">
             {(appointments || []).map((item) => (
               <div key={item.id} className="flex items-center gap-4 p-4 bg-white rounded-md shadow-card transition-all duration-smooth ease-smooth hover:translate-x-1 hover:shadow-medium">
@@ -26,7 +24,7 @@ export default function AppointmentsSection({ section, appointments, globalExper
           </div>
         </div>
         <div className="reveal">
-          <h3 className={serviceSubtitle}>{section.static_content?.global_experience_heading || 'Global Experiences'}</h3>
+          <h3 className={`${serviceSubtitle} !mt-0`}>{section.static_content?.global_experience_heading || 'Global Experiences'}</h3>
           <div className="flex flex-col gap-4">
             {(globalExperience || []).map((item) => (
               <div key={item.id} className="flex items-center gap-4 p-4 bg-white rounded-md border-l-[3px] border-l-green-light shadow-card transition-all duration-smooth ease-smooth hover:translate-x-1 hover:shadow-medium">
@@ -42,6 +40,6 @@ export default function AppointmentsSection({ section, appointments, globalExper
           </div>
         </div>
       </div>
-    </section>
+    </CollapsibleSection>
   )
 }

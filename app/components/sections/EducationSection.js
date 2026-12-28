@@ -1,12 +1,8 @@
-import { sectionBase, sectionBgCream, sectionContainer, sectionLabel, sectionTitle } from './sectionClasses'
+import CollapsibleSection from '../CollapsibleSection'
 
 export default function EducationSection({ section, education }) {
   return (
-    <section className={`${sectionBgCream} ${sectionBase}`} id={section.section_id}>
-      <div className={`${sectionContainer} reveal`}>
-        <div className={sectionLabel}>{section.label}</div>
-        <div className={sectionTitle}>{section.title}</div>
-      </div>
+    <CollapsibleSection section={section}>
       <div className="edu-timeline-line max-w-[700px] mx-auto reveal">
         {(education || []).map((edu) => (
           <div key={edu.id} className={`edu-dot pb-8 ${edu.is_current ? 'edu-dot-current' : ''}`}>
@@ -20,6 +16,6 @@ export default function EducationSection({ section, education }) {
           </div>
         ))}
       </div>
-    </section>
+    </CollapsibleSection>
   )
 }

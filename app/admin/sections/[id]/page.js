@@ -146,19 +146,6 @@ export default function EditSectionPage() {
           <FormField label="Subtitle" name="subtitle" value={section.data?.subtitle || ''} onChange={(e) => handleDataChange('subtitle', e.target.value)} />
 
           <FormField
-            label="Background"
-            name="background"
-            type="select"
-            value={section.data?.background || 'default'}
-            onChange={(e) => handleDataChange('background', e.target.value)}
-            options={[
-              { value: 'default', label: 'Default' },
-              { value: 'white', label: 'White' },
-              { value: 'cream', label: 'Cream' },
-            ]}
-          />
-
-          <FormField
             label="Visible"
             name="is_visible"
             type="checkbox"

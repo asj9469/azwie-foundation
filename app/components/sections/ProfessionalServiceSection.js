@@ -1,14 +1,11 @@
-import { sectionBase, sectionBgCream, sectionContainer, sectionLabel, sectionTitle, academicContent, serviceSubtitle } from './sectionClasses'
+import CollapsibleSection from '../CollapsibleSection'
+import { academicContent, serviceSubtitle } from './sectionClasses'
 
 export default function ProfessionalServiceSection({ section, editorialBoards, reviewerJournals, committees }) {
   return (
-    <section className={`${section.background === 'white' ? 'bg-white' : sectionBgCream} ${sectionBase}`} id={section.section_id}>
-      <div className={`${sectionContainer} reveal`}>
-        <div className={sectionLabel}>{section.label}</div>
-        <div className={sectionTitle}>{section.title}</div>
-      </div>
+    <CollapsibleSection section={section}>
       <div className={academicContent}>
-        <h4 className={`${serviceSubtitle} reveal`}>{section.static_content?.editorial_heading}</h4>
+        <h4 className={`${serviceSubtitle} !mt-0 reveal`}>{section.static_content?.editorial_heading}</h4>
         <div className="grid grid-cols-3 gap-5 mb-6 max-md:grid-cols-1">
           {(editorialBoards || []).map((eb, i) => (
             <div key={eb.id || i} className="card-left-accent-gold flex flex-col justify-between bg-white rounded-md p-6 shadow-card border border-[rgba(45,90,61,0.06)] transition-all duration-smooth ease-smooth hover:-translate-y-[3px] hover:shadow-medium hover:bg-[#FFFDF8] hover:border-gold-pale reveal">
@@ -39,6 +36,6 @@ export default function ProfessionalServiceSection({ section, editorialBoards, r
           ))}
         </div>
       </div>
-    </section>
+    </CollapsibleSection>
   )
 }

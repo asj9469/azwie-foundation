@@ -1,4 +1,4 @@
-import { sectionContainer, sectionLabel, sectionTitle, sectionBgWhite, sectionBase } from './sectionClasses'
+import { sectionContainer, sectionLabel, sectionTitle, sectionBg, sectionBase } from './sectionClasses'
 
 export default function AboutSection({ section, focusAreas }) {
   const content = section.static_content || {}
@@ -7,7 +7,7 @@ export default function AboutSection({ section, focusAreas }) {
   const areas = Array.isArray(focusAreas) ? focusAreas : []
 
   return (
-    <section className={`${sectionBgWhite} ${sectionBase}`} id={section.section_id}>
+    <section className={`${sectionBg(section)} ${sectionBase}`} id={section.section_id}>
       <div className={sectionContainer}>
         <div className={`${sectionLabel} reveal`}>{section.label}</div>
         <div className={`${sectionTitle} reveal`} dangerouslySetInnerHTML={{

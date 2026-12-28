@@ -2,7 +2,7 @@ import { generateHTML } from '@tiptap/html'
 import StarterKit from '@tiptap/starter-kit'
 import Image from '@tiptap/extension-image'
 import Link from '@tiptap/extension-link'
-import { sectionBase, sectionBgCream, sectionContainer, sectionLabel, sectionTitle, sectionDesc, academicContent } from './sectionClasses'
+import { sectionBase, sectionBg, sectionContainer, sectionLabel, sectionTitle, sectionDesc, academicContent } from './sectionClasses'
 import { LinkedInIcon, PortfolioIcon, WebsiteIcon, EmailIcon } from '../icons/SocialIcons'
 
 // Custom Link extension that supports class attribute
@@ -196,7 +196,7 @@ export default function CustomSection({ section }) {
   const cardLayout = isTeamSection ? splitIntoCards(processedHtml) : null
 
   return (
-    <section className={`${sectionBgCream} ${sectionBase}`} id={section.section_id}>
+    <section className={`${sectionBg(section)} ${sectionBase}`} id={section.section_id}>
       <div className={`${sectionContainer} reveal`}>
         {section.label && <div className={sectionLabel}>{section.label}</div>}
         <div className={sectionTitle}>{section.title}</div>
